@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACC Mock Test 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1a3d2b;--green-dark:#0f2a1a;--green-mid:#2d5a3d;--green-pale:#e3f0e8;--green-ghost:#f0f8f2;--white:#fff;--off:#f7f9fa;--g100:#eaedf0;--g200:#d4d9de;--g400:#8e99a4;--g600:#4a5568;--g800:#1a202c;--cor-bg:#d4edda;--cor-bdr:#6fcf97;--cor-txt:#0d6e3f;--wrg-bg:#fde8e8;--wrg-bdr:#f5a0a0;--wrg-txt:#7b1d1d;--flg-bg:#fef3c7;--flg-bdr:#f59e0b;--flg-txt:#b45309;--r:16px;--r-sm:10px;--sh-xs:0 1px 3px rgba(15,42,26,.08);--sh-sm:0 2px 8px rgba(15,42,26,.10);--sh-lg:0 8px 40px rgba(15,42,26,.16)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--off);color:var(--g800);min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(var(--g200) 1px,transparent 1px);background-size:28px 28px;opacity:.5;pointer-events:none;z-index:0}
+.app{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding:0 16px 60px;min-height:100vh}
+.wrap{width:100%;max-width:860px}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:20px 0 16px;flex-wrap:wrap;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-ico{width:40px;height:40px;background:var(--green);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.brand-eye{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--green)}
+.brand-name{font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:var(--g800)}
+.brand-name span{color:var(--green-mid)}
+.hpills{display:flex;gap:8px;flex-wrap:wrap}
+.hpill{display:flex;align-items:center;gap:6px;background:var(--white);border:1.5px solid var(--g100);border-radius:100px;padding:5px 12px;font-size:12px;font-weight:500;color:var(--g600)}
+.hpill .dot{width:7px;height:7px;border-radius:50%;background:var(--green-mid)}
+.hpill .dot.gold{background:#f59e0b}
+.prog-wrap{margin-bottom:20px}
+.prog-meta{display:flex;justify-content:space-between;margin-bottom:6px}
+.prog-lbl{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--g400)}
+.prog-ct{font-family:'DM Mono',monospace;font-size:11px;color:var(--green);font-weight:500}
+.pbar{height:5px;background:var(--g100);border-radius:100px;overflow:hidden}
+.pbar-fill{height:100%;background:linear-gradient(90deg,var(--green-dark),var(--green-mid));border-radius:100px;transition:width .4s ease}
+.timer{background:var(--white);border:1.5px solid var(--g100);border-radius:100px;padding:8px 18px;display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.timer-l{display:flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:13px;color:var(--g600)}
+.timer-num{font-size:18px;font-weight:500;color:var(--g800);letter-spacing:1px}
+.timer-num.warn{color:#d97706}.timer-num.danger{color:#dc2626}
+.timer-note{font-size:10px;color:var(--g400);font-family:'DM Mono',monospace}
+.dbadge{display:inline-flex;align-items:center;gap:7px;background:var(--green-pale);border:1.5px solid rgba(26,61,43,.2);border-radius:100px;padding:5px 14px;font-size:11px;font-weight:600;color:var(--green-dark);margin-bottom:14px}
+.qcard{background:var(--white);border-radius:var(--r);box-shadow:var(--sh-lg);overflow:hidden;border:1px solid rgba(26,61,43,.08);animation:up .3s ease}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.qtop{background:linear-gradient(135deg,var(--green-dark) 0%,var(--green) 60%,var(--green-mid) 100%);padding:24px 28px 22px;position:relative;overflow:hidden}
+.qtop::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;background:radial-gradient(circle,rgba(255,255,255,.07),transparent 70%);pointer-events:none}
+.qrow{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.qnum{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.flag-btn{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);border-radius:100px;padding:5px 12px;font-size:11px;font-weight:600;color:rgba(255,255,255,.7);cursor:pointer;transition:all .2s}
+.flag-btn:hover,.flag-btn.flagged{background:rgba(245,158,11,.2);border-color:#f59e0b;color:#fcd34d}
+.qtext{font-family:'Fraunces',serif;font-size:18px;font-weight:600;color:var(--white);line-height:1.55}
+.opts{padding:20px 24px 14px}
+.opt{display:flex;align-items:flex-start;gap:14px;width:100%;padding:12px 16px;margin-bottom:8px;background:var(--white);border:2px solid var(--g100);border-radius:var(--r-sm);cursor:pointer;transition:all .18s;text-align:left}
+.opt:hover{border-color:var(--green-mid);background:var(--green-ghost);transform:translateX(3px)}
+.opt.sel{border-color:var(--green);background:var(--green-ghost);box-shadow:0 0 0 3px rgba(26,61,43,.08)}
+.opt-lt{flex-shrink:0;width:30px;height:30px;border-radius:8px;background:var(--off);border:2px solid var(--g200);display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:12px;font-weight:500;color:var(--g600);transition:all .18s;margin-top:1px}
+.opt.sel .opt-lt{background:var(--green);border-color:var(--green);color:var(--white)}
+.opt-txt{font-size:14px;line-height:1.6;color:var(--g800);padding-top:4px}
+.qfoot{display:flex;align-items:center;justify-content:space-between;padding:14px 24px 20px;border-top:1px solid var(--g100);flex-wrap:wrap;gap:10px}
+.foot-l{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:100px;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .2s;white-space:nowrap;font-family:'DM Sans',sans-serif}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn-primary{background:linear-gradient(135deg,var(--green-dark),var(--green));color:var(--white);box-shadow:0 3px 12px rgba(26,61,43,.3)}
+.btn-primary:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 20px rgba(26,61,43,.4)}
+.btn-outline{background:var(--white);color:var(--g600);border:2px solid var(--g200)}
+.btn-outline:hover:not(:disabled){border-color:var(--g400);color:var(--g800)}
+.btn-danger{background:var(--white);color:#dc2626;border:2px solid #fca5a5}
+.btn-danger:hover:not(:disabled){background:var(--wrg-bg)}
+.btn-green{background:linear-gradient(135deg,var(--green),var(--green-mid));color:var(--white);box-shadow:0 3px 12px rgba(26,61,43,.25)}
+.btn-green:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 20px rgba(26,61,43,.35)}
+.btn-lg{font-size:14px;padding:13px 32px}
+.rev-panel{background:var(--flg-bg);border:1.5px solid var(--flg-bdr);border-radius:var(--r-sm);padding:14px 18px;margin-top:14px;display:none}
+.rev-panel.on{display:block}
+.rev-title{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--flg-txt);margin-bottom:10px}
+.rev-pills{display:flex;flex-wrap:wrap;gap:7px}
+.rev-pill{background:rgba(245,158,11,.15);border:1.5px solid var(--flg-bdr);border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600;color:var(--flg-txt);cursor:pointer;font-family:'DM Mono',monospace;transition:all .15s}
+.rev-pill:hover{background:rgba(245,158,11,.25)}
+.nav-panel{background:var(--white);border:1.5px solid var(--g100);border-radius:var(--r-sm);padding:16px 18px;margin-top:14px}
+.nav-ttl{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--g400);margin-bottom:12px}
+.nav-grid{display:flex;flex-wrap:wrap;gap:5px}
+.ndot{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:10px;font-weight:500;cursor:pointer;border:1.5px solid var(--g200);color:var(--g400);background:var(--off);transition:all .15s;position:relative}
+.ndot:hover{border-color:var(--green);color:var(--green)}
+.ndot.cur{background:var(--green);border-color:var(--green);color:var(--white)}
+.ndot.ans{background:var(--green-pale);border-color:var(--green);color:var(--green-dark)}
+.ndot.flg{background:var(--flg-bg);border-color:var(--flg-bdr);color:var(--flg-txt)}
+.ndot.flg::after{content:'';position:absolute;top:-3px;right:-3px;width:7px;height:7px;background:var(--flg-txt);border-radius:50%;border:1.5px solid var(--white)}
+.nav-leg{display:flex;gap:16px;margin-top:12px;flex-wrap:wrap}
+.leg{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--g400)}
+.leg-dot{width:10px;height:10px;border-radius:3px}
+.welcome{animation:up .4s ease}
+.w-card{background:var(--white);border-radius:var(--r);box-shadow:var(--sh-lg);overflow:hidden;border:1px solid rgba(26,61,43,.08)}
+.w-top{background:linear-gradient(135deg,var(--green-dark) 0%,var(--green) 60%,var(--green-mid) 100%);padding:48px 40px 40px;position:relative;overflow:hidden}
+.w-top::before{content:'';position:absolute;top:-80px;right:-80px;width:280px;height:280px;background:radial-gradient(circle,rgba(255,255,255,.07),transparent 70%);pointer-events:none}
+.w-eye{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:12px}
+.w-ttl{font-family:'Fraunces',serif;font-size:38px;font-weight:700;color:var(--white);line-height:1.15;margin-bottom:14px}
+.w-ttl span{color:#8fcfa0}
+.w-sub{font-size:15px;color:rgba(255,255,255,.7);line-height:1.6;max-width:520px}
+.w-body{padding:32px 40px 40px}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:32px}
+.info-card{background:var(--off);border:1.5px solid var(--g100);border-radius:var(--r-sm);padding:16px 14px;text-align:center}
+.info-ico{font-size:22px;margin-bottom:8px}
+.info-num{font-family:'Fraunces',serif;font-size:24px;font-weight:700;color:var(--green-dark);line-height:1;margin-bottom:4px}
+.info-lbl{font-size:11px;color:var(--g400);font-weight:500}
+.sec-ttl{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--green-dark);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.sec-ttl::after{content:'';flex:1;height:1px;background:var(--g100)}
+.form-row{display:flex;gap:14px;margin-bottom:14px}
+.form-col{flex:1;display:flex;flex-direction:column;gap:5px}
+.form-lbl{font-size:12px;font-weight:600;color:var(--g600)}
+.finput{width:100%;padding:11px 14px;border:1.5px solid var(--g200);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--g800);background:var(--off);outline:none;transition:border-color .15s}
+.finput:focus{border-color:var(--green);background:var(--white)}
+.jgroup{display:flex;flex-direction:column;gap:7px;margin-bottom:28px}
+.jopt{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1.5px solid var(--g100);border-radius:8px;cursor:pointer;transition:all .15s;background:var(--off);user-select:none}
+.jopt:hover{border-color:var(--green-mid);background:var(--green-ghost)}
+.jopt.sel{border-color:var(--green);background:var(--green-ghost)}
+.jdot{width:16px;height:16px;border-radius:50%;border:2px solid var(--g200);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s;pointer-events:none}
+.jopt.sel .jdot{border-color:var(--green);background:var(--green)}
+.jopt.sel .jdot::after{content:'';width:6px;height:6px;border-radius:50%;background:var(--white)}
+.jlabel{font-size:13px;color:var(--g800);line-height:1.5;pointer-events:none}
+.domains-list{display:flex;flex-direction:column;gap:8px;margin-bottom:28px}
+.drow{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--off);border-radius:8px;border:1.5px solid var(--g100)}
+.dpct{font-family:'DM Mono',monospace;font-size:13px;font-weight:500;color:var(--green);width:34px;flex-shrink:0}
+.dname{font-size:13px;font-weight:500;color:var(--g800);flex:1}
+.dcount{font-size:11px;color:var(--g400)}
+.start-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.start-note{font-size:12px;color:var(--g400);max-width:360px;line-height:1.5}
+.s-hero{background:linear-gradient(135deg,var(--green-dark) 0%,var(--green) 60%,var(--green-mid) 100%);border-radius:var(--r) var(--r) 0 0;padding:36px 36px 32px;position:relative;overflow:hidden}
+.s-hero::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(255,255,255,.08),transparent 70%);pointer-events:none}
+.s-eye{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:10px}
+.s-ttl{font-family:'Fraunces',serif;font-size:26px;font-weight:700;color:var(--white);margin-bottom:8px}
+.s-sub{font-size:14px;color:rgba(255,255,255,.7);line-height:1.55}
+.s-body{background:var(--white);border-radius:0 0 var(--r) var(--r);box-shadow:var(--sh-lg);border:1px solid rgba(26,61,43,.08);border-top:none;overflow:hidden}
+.s-note{padding:16px 28px;font-size:13px;color:var(--g400);border-top:1px solid var(--g100);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.res-hero{background:linear-gradient(135deg,var(--green-dark) 0%,var(--green) 60%,var(--green-mid) 100%);border-radius:var(--r);padding:36px 32px;text-align:center;box-shadow:var(--sh-lg);position:relative;overflow:hidden}
+.res-hero::before{content:'';position:absolute;top:-80px;right:-80px;width:250px;height:250px;background:radial-gradient(circle,rgba(255,255,255,.07),transparent 70%);pointer-events:none}
+.res-tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:10px}
+.res-score{font-family:'Fraunces',serif;font-size:80px;font-weight:700;color:var(--white);line-height:1;margin-bottom:6px}
+.res-score span{font-size:36px;color:rgba(255,255,255,.5);vertical-align:super}
+.res-sub{font-size:14px;color:rgba(255,255,255,.65);margin-bottom:24px}
+.res-pills{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.rpill{padding:7px 18px;border-radius:100px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
+.rpill-c{background:rgba(16,185,129,.15);border:1.5px solid rgba(110,231,183,.4);color:#6ee7b7}
+.rpill-w{background:rgba(239,68,68,.15);border:1.5px solid rgba(252,165,165,.4);color:#fca5a5}
+.rpill-s{background:rgba(156,163,175,.1);border:1.5px solid rgba(156,163,175,.25);color:rgba(255,255,255,.5)}
+.card{background:var(--white);border-radius:var(--r);padding:24px 28px;box-shadow:var(--sh-xs);border:1px solid var(--g100)}
+.card-ttl{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--g400);margin-bottom:16px}
+.db-row{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.db-lbl{font-size:12px;font-weight:600;color:var(--g600);width:220px;flex-shrink:0}
+.db-bg{flex:1;height:8px;background:var(--g100);border-radius:100px;overflow:hidden}
+.db-fill{height:100%;background:linear-gradient(90deg,var(--green-dark),var(--green-mid));border-radius:100px;transition:width 1s ease}
+.db-val{font-family:'DM Mono',monospace;font-size:12px;font-weight:500;color:var(--green-dark);width:60px;text-align:right;flex-shrink:0}
+.study-rec{margin-top:14px;padding:12px 16px;background:var(--green-ghost);border-left:3px solid var(--green);border-radius:0 8px 8px 0;font-size:13px;color:var(--green-dark);line-height:1.6}
+.filter-bar{display:flex;gap:7px;flex-wrap:wrap}
+.fbtn{padding:7px 16px;border-radius:100px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--g200);background:var(--white);color:var(--g600);transition:all .15s;font-family:'DM Sans',sans-serif}
+.fbtn.fa{background:var(--green);color:var(--white);border-color:var(--green)}
+.fbtn.fc{background:var(--cor-bg);color:var(--cor-txt);border-color:var(--cor-bdr)}
+.fbtn.fw{background:var(--wrg-bg);color:var(--wrg-txt);border-color:var(--wrg-bdr)}
+.res-list{display:flex;flex-direction:column;gap:12px}
+.dom-div{background:var(--green-pale);border-radius:8px;padding:8px 16px;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--green-dark);margin-top:4px}
+.ri{background:var(--white);border-radius:var(--r-sm);border:1px solid var(--g100);overflow:hidden}
+.ri-hdr{padding:16px 20px 14px;display:flex;gap:12px;align-items:flex-start;cursor:pointer;transition:background .15s}
+.ri-hdr:hover{background:var(--off)}
+.ri-badge{flex-shrink:0;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:1px}
+.bc{background:var(--cor-bg);color:var(--cor-txt)}.bw{background:var(--wrg-bg);color:var(--wrg-txt)}.bs{background:var(--g100);color:var(--g400)}
+.ri-info{flex:1}
+.ri-meta{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+.mc{color:var(--green)}.mw{color:#dc2626}.ms{color:var(--g400)}
+.ri-q{font-size:13.5px;font-weight:500;color:var(--g800);line-height:1.5}
+.ri-tog{font-size:16px;color:var(--g400);margin-top:3px;transition:transform .2s}
+.ri.open .ri-tog{transform:rotate(180deg)}
+.ri-body{display:none;padding:0 20px 20px;border-top:1px solid var(--g100)}
+.ri.open .ri-body{display:block}
+.chips{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.chip{flex:1;min-width:180px;padding:10px 14px;border-radius:8px;font-size:12.5px;line-height:1.5}
+.chip-lbl{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;opacity:.65;margin-bottom:3px}
+.chip-c{background:var(--cor-bg);border:1.5px solid var(--cor-bdr);color:var(--cor-txt)}
+.chip-w{background:var(--wrg-bg);border:1.5px solid var(--wrg-bdr);color:var(--wrg-txt)}
+.rat{margin-top:12px;padding:13px 15px;background:var(--green-ghost);border-left:3px solid var(--green);border-radius:0 8px 8px 0;font-size:13px;line-height:1.65;color:var(--green-dark)}
+.rat-lbl{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);margin-bottom:5px}
+.src-q{margin-top:8px;padding:8px 12px;background:rgba(26,61,43,.06);border-radius:6px;font-size:11.5px;font-style:italic;color:var(--green-dark);line-height:1.6}
+.src-ref{font-size:10px;font-weight:600;color:var(--green);margin-top:4px}
+.wrong-exps{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.we-ttl{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#991b1b;margin-bottom:2px}
+.we{background:#fff8f8;border-left:3px solid var(--wrg-bdr);border-radius:0 7px 7px 0;padding:9px 13px;font-size:12px;line-height:1.6;color:var(--wrg-txt)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px;backdrop-filter:blur(4px)}
+.overlay.on{display:flex}
+.modal{background:var(--white);border-radius:var(--r);padding:32px;max-width:420px;width:100%;box-shadow:var(--sh-lg);animation:up .3s ease}
+.modal-ico{font-size:36px;text-align:center;margin-bottom:14px}
+.modal-ttl{font-family:'Fraunces',serif;font-size:22px;font-weight:700;color:var(--g800);text-align:center;margin-bottom:10px}
+.modal-body{font-size:14px;color:var(--g600);line-height:1.65;text-align:center;margin-bottom:24px}
+.modal-btns{display:flex;gap:10px;justify-content:center}
+.hidden{display:none!important}
+.gap{display:flex;flex-direction:column;gap:18px}
+@media(max-width:600px){
+  .info-grid{gap:8px}.info-num{font-size:20px}
+  .w-top{padding:32px 24px 28px}.w-ttl{font-size:28px}.w-body{padding:24px 20px 28px}
+  .qtop{padding:20px 20px 18px}.qtext{font-size:16px}.opts{padding:16px 16px 12px}
+  .qfoot{padding:12px 16px 18px}.form-row{flex-direction:column}
+  .res-score{font-size:60px}.db-lbl{width:130px;font-size:11px}.chips{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="wrap hdr" id="hdr">
+  <div class="brand">
+    <div class="brand-ico">🎓</div>
+    <div>
+      <div class="brand-eye">ICF Credential Prep</div>
+      <div class="brand-name">ACC Exam: <span>Mock Test 2</span></div>
+    </div>
+  </div>
+  <div class="hpills">
+    <div class="hpill"><span class="dot"></span><span id="hp-ans">0</span>&nbsp;Answered</div>
+    <div class="hpill"><span class="dot gold"></span><span id="hp-flg">0</span>&nbsp;Flagged</div>
+  </div>
+</div>
+
+<div class="wrap welcome" id="screen-welcome">
+  <div class="w-card">
+    <div class="w-top">
+      <div class="w-eye">Associate Certified Coach - Credential Preparation</div>
+      <div class="w-ttl">ACC Exam<br><span>Mock Test 2</span></div>
+      <div class="w-sub">Sixty questions across all three exam domains. Best taken on a computer to replicate the real exam environment.</div>
+    </div>
+    <div class="w-body">
+      <div class="info-grid">
+        <div class="info-card"><div class="info-ico">📝</div><div class="info-num">60</div><div class="info-lbl">Questions</div></div>
+        <div class="info-card"><div class="info-ico">⏱</div><div class="info-num">90</div><div class="info-lbl">Minutes</div></div>
+        <div class="info-card"><div class="info-ico">🎯</div><div class="info-num">46</div><div class="info-lbl">To Pass</div></div>
+      </div>
+      <div class="sec-ttl">Your Details</div>
+      <div class="form-row">
+        <div class="form-col">
+          <label class="form-lbl" for="inp-name">Full Name *</label>
+          <input class="finput" id="inp-name" type="text" placeholder="Your full name" autocomplete="name">
+        </div>
+        <div class="form-col">
+          <label class="form-lbl" for="inp-email">Email Address *</label>
+          <input class="finput" id="inp-email" type="email" placeholder="your@email.com" autocomplete="email">
+        </div>
+      </div>
+      <label class="form-lbl" style="display:block;margin-bottom:10px">Where are you in your ACC journey? *</label>
+      <div class="jgroup" id="jgroup">
+        <div class="jopt" data-val="Just starting: exploring what the ACC involves"><div class="jdot"></div><div class="jlabel">Just starting: exploring what the ACC involves</div></div>
+        <div class="jopt" data-val="In training: working toward my 60 coaching hours"><div class="jdot"></div><div class="jlabel">In training: working toward my 60 coaching hours</div></div>
+        <div class="jopt" data-val="Nearly ready: 60-100 coaching hours completed"><div class="jdot"></div><div class="jlabel">Nearly ready: 60-100 coaching hours completed</div></div>
+        <div class="jopt" data-val="Exam ready: 100+ hours, preparing to book"><div class="jdot"></div><div class="jlabel">Exam ready: 100+ hours, preparing to book</div></div>
+        <div class="jopt" data-val="Already booked: exam is scheduled"><div class="jdot"></div><div class="jlabel">Already booked: exam is scheduled</div></div>
+      </div>
+      <div class="sec-ttl">Exam Structure</div>
+      <div class="domains-list">
+        <div class="drow"><div class="dpct">30%</div><div class="dname">Domain 1: Coaching Ethics</div><div class="dcount">18 questions</div></div>
+        <div class="drow"><div class="dpct">30%</div><div class="dname">Domain 2: Definition and Boundaries of Coaching</div><div class="dcount">18 questions</div></div>
+        <div class="drow"><div class="dpct">40%</div><div class="dname">Domain 3: Coaching Competencies, Strategies and Techniques</div><div class="dcount">24 questions</div></div>
+      </div>
+      <div class="start-row">
+        <div class="start-note">A visible timer counts down from 90 minutes. It is guidance only - the test does not auto-submit. You can flag questions and return to them. Passing score: 46 correct out of 60 (76%).</div>
+        <button class="btn btn-primary btn-lg" id="btn-start">Begin Exam →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap prog-wrap hidden" id="prog-wrap">
+  <div class="prog-meta">
+    <span class="prog-lbl">Progress</span>
+    <span class="prog-ct" id="prog-txt">Question 1 of 60</span>
+  </div>
+  <div class="pbar"><div class="pbar-fill" id="pbar" style="width:1.67%"></div></div>
+</div>
+<div class="wrap timer hidden" id="timer-bar">
+  <div class="timer-l">⏱ <span class="timer-num" id="timer-num">90:00</span></div>
+  <span class="timer-note">Timer visible (not enforced)</span>
+</div>
+
+<div class="wrap hidden" id="screen-quiz">
+  <div class="dbadge" id="dbadge">Domain</div>
+  <div class="qcard">
+    <div class="qtop">
+      <div class="qrow">
+        <div class="qnum" id="qnum">QUESTION 01</div>
+        <button class="flag-btn" id="flag-btn">🏳 <span id="flag-lbl">Mark for Review</span></button>
+      </div>
+      <div class="qtext" id="qtext"></div>
+    </div>
+    <div class="opts" id="opts"></div>
+    <div class="qfoot">
+      <div class="foot-l">
+        <button class="btn btn-outline" id="btn-prev" disabled>← Back</button>
+        <button class="btn btn-danger" id="btn-end">End Exam</button>
+      </div>
+      <button class="btn btn-primary" id="btn-next">Next →</button>
+    </div>
+  </div>
+  <div class="rev-panel" id="rev-panel">
+    <div class="rev-title">🏴 Marked for Review - click to jump</div>
+    <div class="rev-pills" id="rev-pills"></div>
+  </div>
+  <div class="nav-panel">
+    <div class="nav-ttl">Question Navigator - click any number to jump</div>
+    <div class="nav-grid" id="nav-grid"></div>
+    <div class="nav-leg">
+      <div class="leg"><div class="leg-dot" style="background:var(--green)"></div>Current</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--green-pale);border:1.5px solid var(--green)"></div>Answered</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--flg-bg);border:1.5px solid var(--flg-bdr)"></div>Flagged</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--off);border:1.5px solid var(--g200)"></div>Not attempted</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap hidden" id="screen-survey">
+  <div class="s-hero">
+    <div class="s-eye">Almost there - your results are ready</div>
+    <div class="s-ttl">Quick Feedback First</div>
+    <div class="s-sub">Please take 2 minutes to complete this short survey before viewing your score. Your honest reactions while the experience is fresh are the most valuable feedback we can get.</div>
+  </div>
+  <div class="s-body">
+    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScXokQ3H1kf_RrsBEGV3itopXI0d1QXS4bQxoOss83OTLUSqA/viewform?embedded=true" width="100%" height="620" frameborder="0" marginheight="0" marginwidth="0" style="display:block">Loading form...</iframe>
+    <div class="s-note">
+      <span>Once you have submitted the form above, click to see your results.</span>
+      <button class="btn btn-primary" id="btn-show-results">View My Results →</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap gap hidden" id="screen-results">
+  <div class="res-hero">
+    <div class="res-tag">Test 2 Complete</div>
+    <div class="res-score" id="res-score">0<span>/60</span></div>
+    <div class="res-sub" id="res-sub"></div>
+    <div class="res-pills">
+      <div class="rpill rpill-c">✓ <span id="r-cor">0</span> Correct</div>
+      <div class="rpill rpill-w">✗ <span id="r-wrg">0</span> Incorrect</div>
+      <div class="rpill rpill-s">- <span id="r-skp">0</span> Skipped</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-ttl">Score by Domain</div>
+    <div class="db-row"><div class="db-lbl">Domain 1: Ethics</div><div class="db-bg"><div class="db-fill" id="db1" style="width:0%"></div></div><div class="db-val" id="dv1">0/18</div></div>
+    <div class="db-row"><div class="db-lbl">Domain 2: Boundaries</div><div class="db-bg"><div class="db-fill" id="db2" style="width:0%"></div></div><div class="db-val" id="dv2">0/18</div></div>
+    <div class="db-row"><div class="db-lbl">Domain 3: Competencies</div><div class="db-bg"><div class="db-fill" id="db3" style="width:0%"></div></div><div class="db-val" id="dv3">0/24</div></div>
+    <div class="study-rec" id="study-rec"></div>
+  </div>
+  <div class="card">
+    <div class="card-ttl">Share Your Feedback</div>
+    <p style="font-size:14px;color:var(--g600);margin-bottom:16px;line-height:1.6">Now that you have seen your results and read the rationale, please share your feedback on exam realism, rationale quality, and coverage. Takes less than 2 minutes.</p>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLScXokQ3H1kf_RrsBEGV3itopXI0d1QXS4bQxoOss83OTLUSqA/viewform" target="_blank" class="btn btn-green" style="font-size:13px;padding:11px 24px">Complete Post-Results Feedback →</a>
+  </div>
+  <div class="filter-bar">
+    <button class="fbtn fa" onclick="filterRes('all',this)">All 60</button>
+    <button class="fbtn" onclick="filterRes('cor',this)">✓ Correct</button>
+    <button class="fbtn" onclick="filterRes('wrg',this)">✗ Incorrect</button>
+    <button class="fbtn" onclick="filterRes('skp',this)">Skipped</button>
+  </div>
+  <div class="res-list" id="res-list"></div>
+  <div style="text-align:center;padding-top:8px">
+    <button class="btn btn-green btn-lg" id="btn-retake">↺ Retake Test 2</button>
+  </div>
+</div>
+
+</div>
+
+<div class="overlay" id="modal">
+  <div class="modal">
+    <div class="modal-ico">⚠️</div>
+    <div class="modal-ttl">End the Exam?</div>
+    <div class="modal-body">You have answered <strong id="modal-ans">0</strong> of 60 questions. Unanswered questions will be marked as skipped. Your results appear after a brief feedback survey.</div>
+    <div class="modal-btns">
+      <button class="btn btn-outline" id="btn-modal-cancel">Continue Exam</button>
+      <button class="btn btn-danger" id="btn-modal-end">End and View Results</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const Q = [
+// ═══════════ DOMAIN 1: COACHING ETHICS (Q1-Q18) ═══════════════════════════
+
+// Q1 - Answer: A (originally A) - Standard 1.3
+{id:1,domain:'Domain 1: Coaching Ethics',
+text:"A coach regularly uses psychological terminology such as 'attachment style' and 'trauma response' when giving feedback to clients. According to the ICF Code of Ethics, what is the primary concern with this practice?",
+opts:["Using clinical language may mislead clients about the nature of the coaching relationship and the coach's professional role.","Psychological terminology is reserved for licensed therapists and is prohibited in coaching under all circumstances.","Using technical language demonstrates the coach's expertise and is generally encouraged in professional coaching practice.","The concern is solely about whether the client understands the terms, not about the professional boundary they imply."],
+answer:0,
+sq:'"Uses language appropriate and respectful to clients, sponsors and relevant stakeholders."',
+sref:'ICF Code of Ethics (2020), Standard 1.3',
+cr:'Standard 1.3 requires language that is appropriate to the coaching relationship. Using clinical psychological terminology blurs the distinction between coaching and therapy, potentially misleading clients about what the coach is qualified to do.',
+wr:['','INCORRECT. The standard does not categorically prohibit all psychological terminology. The concern is about the impression created, not a blanket prohibition.','INCORRECT. Using clinical language to demonstrate expertise is a coach-centred motivation that prioritises the coach\'s image over the client\'s accurate understanding of the relationship.','INCORRECT. Client comprehension is relevant but not the primary concern. Standard 1.3 addresses the appropriateness of language in the professional coaching relationship.']},
+
+// Q2 - Answer: C (originally C) - Standard 1.6
+{id:2,domain:'Domain 1: Coaching Ethics',
+text:"A coach employed by a company is asked by their manager to coach a colleague who is being performance-managed. The coach has concerns about conflicts of interest. What should the coach do first?",
+opts:["Accept the assignment and disclose the conflict of interest to the colleague at the start of the first session.","Decline the assignment immediately, since internal coaching always creates an unresolvable conflict of interest.","Raise the conflict of interest with relevant parties, address it through a clear coaching agreement, and determine whether the engagement can proceed ethically.","Accept the assignment only if the colleague gives verbal consent to being coached by an internal coach."],
+answer:2,
+sq:'"When working as an Internal Coach, manage conflicts of interest or potential conflicts of interest with my coaching Clients and Sponsor(s) through coaching agreement(s) and ongoing dialogue."',
+sref:'ICF Code of Ethics (2020), Standard 1.6',
+cr:'Standard 1.6 specifically addresses internal coaching conflicts. The standard requires managing conflicts through agreements and dialogue - not automatic acceptance or refusal. The first step is surfacing and addressing the conflict transparently.',
+wr:['INCORRECT. Accepting first and disclosing later reverses the required sequence. The conflict must be addressed before the engagement begins.','INCORRECT. The standard does not prohibit internal coaching - it requires conflicts to be managed carefully. Automatic refusal is not what the standard requires.','','INCORRECT. Verbal consent from the colleague alone does not resolve the structural conflict of interest created by the coach\'s employment relationship and the performance management context.']},
+
+// Q3 - Answer: B (originally B) - Standard 1.5 imminent risk
+{id:3,domain:'Domain 1: Coaching Ethics',
+text:"During a session a client discloses they are having thoughts of harming themselves but insists the coach keep this confidential. What is the most appropriate response?",
+opts:["Maintain confidentiality as agreed, since the client has the right to determine what information is shared.","Acknowledge the disclosure, remind the client that imminent risk to self is a confidentiality exception, and take appropriate action.","End the session immediately and contact emergency services without informing the client.","Refer the client to a therapist at the next session and continue coaching in the meantime."],
+answer:1,
+sq:'"Have a clear understanding with both Clients and Sponsors or interested parties about the conditions under which information will not be kept confidential (e.g., imminent or likely risk of danger to self or to others; etc.)."',
+sref:'ICF Code of Ethics (2020), Standard 1.5',
+cr:'Standard 1.5 explicitly identifies imminent risk of danger to self as a confidentiality exception. The coach acknowledges the disclosure, is transparent about the exception, and takes appropriate action.',
+wr:['INCORRECT. Confidentiality is not absolute under the ICF Code. Imminent risk to self is explicitly named as an exception. Maintaining full confidentiality here could place the client in danger.','','INCORRECT. Acting without informing the client is not required at this stage. Standard 1.5 calls for appropriate action beginning with transparency about the confidentiality exception.','INCORRECT. Continuing coaching while waiting for a future referral is inadequate when imminent risk has been disclosed. The situation requires immediate, not deferred, attention.']},
+
+// Q4 - Answer: A (originally C - rotated) - Standard 2.17 limitations
+{id:4,domain:'Domain 1: Coaching Ethics',
+text:"A coach realises they lack sufficient knowledge to coach a client on a highly specialised topic the client wants to focus on. What does the ICF Code of Ethics require?",
+opts:["The coach should recognise this limitation, seek relevant professional guidance, and consider whether the engagement should continue.","The coach should research the topic thoroughly before the next session to build the required knowledge.","The coach should continue coaching and rely on the client's own expertise in the subject area.","The coach should inform the client they are a generalist coach and proceed on that basis."],
+answer:0,
+sq:'"Recognize my personal limitations or circumstances that may impair, conflict with or interfere with my coaching performance... reach out for support to determine the action to be taken."',
+sref:'ICF Code of Ethics (2020), Standard 2.17',
+cr:'Standard 2.17 requires coaches to recognise limitations that may interfere with coaching performance and to seek guidance. Simply continuing or doing personal research does not satisfy the ethical obligation to actively assess whether the engagement can proceed appropriately.',
+wr:['','INCORRECT. Independent research does not address the ethical obligation. Standard 2.17 requires reaching out for professional support - not self-directed learning as a substitute for genuine competency.','INCORRECT. Relying on the client\'s own expertise while coaching them is not a solution to the coach\'s limitation. The coach\'s role still requires sufficient knowledge to serve the client effectively.','INCORRECT. Informing the client of the coach\'s generalist background and proceeding does not satisfy Standard 2.17 if the coach believes their limitation is interfering with their ability to serve this client.']},
+
+// Q5 - Answer: C (originally B - rotated) - Standard 3.26
+{id:5,domain:'Domain 1: Coaching Ethics',
+text:"A coach regularly uses a proprietary assessment tool developed by another organisation without purchasing a licence. Which ethical obligation is most relevant here?",
+opts:["The coach's obligation to refer clients to other professionals when their needs exceed coaching's scope.","The coach's obligation to pursue continued professional development and stay current in their field.","The coach's obligation to recognise and honour the intellectual property and contributions of others.","The coach's obligation to deliver consistent coaching quality regardless of the compensation received."],
+answer:2,
+sq:'"Recognize and honor the contributions and intellectual property of others, only claiming ownership of my own material."',
+sref:'ICF Code of Ethics (2020), Standard 3.26',
+cr:'Standard 3.26 explicitly addresses intellectual property. Using a proprietary tool without a licence fails to honour the intellectual property of the tool\'s developer.',
+wr:['INCORRECT. Standard 1.7 addresses referrals to other professionals - it has no direct bearing on the use of proprietary assessment tools.','INCORRECT. Standard 2.16 addresses the coach\'s own professional development. Using an unlicensed tool is not a professional development issue - it is an intellectual property issue.','','INCORRECT. Standard 1.13 addresses the quality of coaching relative to compensation. It does not address the ethical use of third-party materials.']},
+
+// Q6 - Answer: D (originally B - rotated) - Standard 4.28
+{id:6,domain:'Domain 1: Coaching Ethics',
+text:"An ICF-credentialled coach is asked to provide coaching services to support a corporate programme that the coach privately believes causes significant harm to employees. what is the most important ethical consideration for the coach before accepting the engagement?",
+opts:["Whether the programme conflicts with the coach's personal values, since coaches should only work with clients whose values align with their own.","Whether the contract terms adequately protect the coach from liability if the programme's harmful effects become public.","Whether the sponsor organisation holds ICF credentials, since only ICF-credentialled organisations should engage ICF coaches.","Whether accepting the engagement serves or harms broader society, given the coach's responsibility to do good and be aware of their wider impact."],
+answer:3,
+sq:'"Am aware of my and my clients\' impact on society. I adhere to the philosophy of \'doing good,\' versus \'avoiding bad.\'"',
+sref:'ICF Code of Ethics (2020), Standard 4.28',
+cr:'Standard 4.28 requires coaches to be aware of societal impact and to actively do good. A coach who suspects the programme causes significant harm has an obligation to consider this impact seriously before accepting the engagement.',
+wr:['INCORRECT. Personal values alignment is not the standard being tested here. Standard 4.28 is about societal impact - a broader obligation that goes beyond personal values compatibility.','INCORRECT. Liability protection is a legal concern - not the ethical obligation Standard 4.28 addresses. The standard focuses on positive societal impact, not risk management.','INCORRECT. ICF credentials are not required of sponsor organisations. Standard 4.28 addresses the coach\'s own responsibility regarding societal impact.','']},
+
+// Q7 - Answer: B (originally B) - Standard 1.1
+{id:7,domain:'Domain 1: Coaching Ethics',
+text:"A coach meets a new client for the first time. According to the ICF Code of Ethics, what must be established before coaching begins?",
+opts:["The client's coaching goals and a preliminary action plan for the first three sessions.","The client's understanding of coaching's nature, limits of confidentiality, financial arrangements, and other agreement terms.","The client's psychological readiness for coaching and their commitment to attending all scheduled sessions.","The coach's professional credentials and a review of the coach's previous client outcomes."],
+answer:1,
+sq:'"Carefully explain and strive to ensure that, prior to or at the initial meeting, my coaching client and sponsor(s) understand the nature of coaching, the nature and limits of confidentiality, financial arrangements, and any other terms of the coaching agreement."',
+sref:'ICF Code of Ethics (2020), Standard 1.1',
+cr:'Standard 1.1 is explicit about what must be established before coaching begins: the nature of coaching, the limits of confidentiality, financial arrangements, and other agreement terms.',
+wr:['INCORRECT. Goal-setting and action planning are coaching activities - not the pre-coaching agreement requirements Standard 1.1 specifies.','','INCORRECT. Psychological readiness is not a Standard 1.1 requirement. The standard addresses what the client needs to understand about the coaching relationship.','INCORRECT. While transparency about credentials is good practice, it is not specifically required by Standard 1.1.']},
+
+// Q8 - Answer: A (originally C - rotated) - Standard 1.11
+{id:8,domain:'Domain 1: Coaching Ethics',
+text:"A coach notices their client consistently seeks the coach's approval before making any decision during sessions. What is the most appropriate response?",
+opts:["Actively recognise and manage the power differential by adapting their approach to support greater client autonomy.","Acknowledge the pattern warmly and affirm the client's decisions to build their confidence over time.","Ignore the pattern since client deference is a normal feature of most coaching relationships.","Refer the client to a therapist since dependency patterns are outside the scope of coaching."],
+answer:0,
+sq:'"Am aware of and actively manage any power or status difference between the Client and me that may be caused by cultural, relational, psychological or contextual issues."',
+sref:'ICF Code of Ethics (2020), Standard 1.11',
+cr:'Standard 1.11 requires active awareness and management of power differentials. A pattern of approval-seeking signals a power imbalance the coach must address by adapting their approach to support client autonomy.',
+wr:['','INCORRECT. Affirming the client\'s decisions reinforces rather than addresses the power dynamic. The coach\'s role is to support client autonomy - not to become the source of validation the client is seeking.','INCORRECT. Standard 1.11 requires active management of power differentials - not passive acceptance of them as normal.','INCORRECT. While referral may eventually be appropriate in some cases, the immediate obligation under Standard 1.11 is for the coach to actively manage the power differential.']},
+
+// Q9 - Answer: C (originally C) - Standard 1.5 minors
+{id:9,domain:'Domain 1: Coaching Ethics',
+text:"A coach is engaged to coach a 16-year-old client. The client's parent, who is paying for the coaching, asks to receive session summaries. The client objects. What is the most appropriate response?",
+opts:["Share summaries with the parent since they are the paying sponsor and have rights regarding their minor child.","Refuse to share anything with the parent and maintain full confidentiality with the client regardless of the request.","Establish a clear agreement with both the client and parent before coaching begins covering what will and will not be shared.","Discontinue the engagement since coaching minors with parental sponsors creates an unresolvable ethical conflict."],
+answer:2,
+sq:'"Have a clear understanding with both Clients and Sponsors or interested parties about the conditions under which information will not be kept confidential."',
+sref:'ICF Code of Ethics (2020), Standards 1.5 and 1.1',
+cr:'Standards 1.1 and 1.5 together require that confidentiality arrangements be clearly established with all parties before coaching begins. The resolution is a transparent, co-created agreement.',
+wr:['INCORRECT. The sponsor\'s financial role does not automatically override the client\'s confidentiality. The coach has obligations to both parties that must be balanced through a clear agreement.','INCORRECT. Complete refusal without discussion ignores the legitimate interests of the sponsor and does not represent the collaborative agreement-making Standard 1.1 requires.','','INCORRECT. The ICF Code does not prohibit coaching minors with parental sponsors. It requires careful agreement-making - which is achievable with proper process.']},
+
+// Q10 - Answer: D (originally B - rotated) - Standard 2.14
+{id:10,domain:'Domain 1: Coaching Ethics',
+text:"A coach discovers that a coaching colleague has been misrepresenting their ICF credential level to attract clients. What is the most appropriate course of action?",
+opts:["Report the colleague to ICF immediately using the formal Ethical Conduct Review process.","Inform the clients who were misled and encourage them to seek a refund from the colleague.","Document the misrepresentation and monitor the situation before taking any action.","Raise the matter respectfully with the colleague directly, and if unresolved, refer it to a formal authority such as ICF Global."],
+answer:3,
+sq:'"When I become aware of a possible breach of the Code by myself or I recognize unethical behavior in another ICF Professional, I respectfully raise the matter with those involved. If this does not resolve the matter, I refer it to a formal authority."',
+sref:'ICF Code of Ethics (2020), Standard 2.14',
+cr:'Standard 2.14 sets out a clear two-step process: direct, respectful engagement first, then formal escalation. Skipping the first step or bypassing the colleague entirely does not reflect the standard\'s intent.',
+wr:['INCORRECT. Immediately filing a formal complaint bypasses Standard 2.14\'s first requirement. Formal reporting is the second step, not the first.','INCORRECT. Informing the colleague\'s clients is not part of Standard 2.14\'s process. The coach\'s obligation is to raise the matter through appropriate channels.','INCORRECT. Documenting and monitoring without acting fails the obligation Standard 2.14 creates. Becoming aware of a possible breach requires action.','']},
+
+// Q11 - Answer: A (originally C - rotated) - Standard 1.8
+{id:11,domain:'Domain 1: Coaching Ethics',
+text:"A coach notices a client seems to have plateaued and is not progressing. The client appears content to continue. what is the most appropriate response from the coach?",
+opts:["Remain alert to whether the relationship is still delivering value and raise this honestly with the client if it appears it may not be.","Continue the engagement at the client's request since client autonomy overrides the coach's assessment of progress.","Increase session frequency to accelerate the client's development and restore momentum.","Design a new set of goals with the client to re-energise the engagement and justify its continuation."],
+answer:0,
+sq:'"Remain alert to indications that there might be a shift in the value received from the coaching relationship. If so, make a change in the relationship or encourage the Client(s)/Sponsor(s) to seek another coach, seek another professional or use a different resource."',
+sref:'ICF Code of Ethics (2020), Standard 1.8',
+cr:'Standard 1.8 requires the coach to actively monitor whether the relationship is delivering value - and to act honestly if signs suggest it may not be. The client\'s contentment does not remove this obligation.',
+wr:['','INCORRECT. Client autonomy is important but does not override the coach\'s ethical obligation to honestly assess whether the coaching relationship is serving the client\'s genuine interests.','INCORRECT. Increasing session frequency addresses frequency - not the underlying question of whether the coaching is still delivering meaningful value.','INCORRECT. Designing new goals to justify continuation puts the coach\'s interest in the engagement above an honest assessment of its value to the client.']},
+
+// Q12 - Answer: B (originally B) - Standard 3.20
+{id:12,domain:'Domain 1: Coaching Ethics',
+text:"A coach who has completed ICF coach training but has not yet applied for a credential describes themselves on their website as 'ICF Certified.' What is the primary ethical concern?",
+opts:["The description may mislead prospective clients about the coach's development level and commitment.","The description misrepresents the coach's actual credential status to prospective clients.","The description creates inconsistency between the coach's self-representation and their coaching quality.","The description contains a written statement that is factually inaccurate and potentially misleading."],
+answer:1,
+sq:'"Identify accurately my coaching qualifications, my level of coaching competency, expertise, experience, training, certifications and ICF Credentials."',
+sref:'ICF Code of Ethics (2020), Standard 3.20',
+cr:'Standard 3.20 directly addresses accurate identification of credentials and qualifications. Describing oneself as "ICF Certified" without holding an ICF credential is a direct misrepresentation of credential status.',
+wr:['INCORRECT. Standard 2.16 addresses commitment to ongoing development - not credential representation.','','INCORRECT. Standard 1.13 addresses consistency of coaching quality regardless of compensation - it does not address credential representation or marketing claims.','INCORRECT. While Standard 3.21 is also relevant, Standard 3.20 is the most specific and direct standard - it explicitly addresses credential identification.']},
+
+// Q13 - Answer: A (originally B - rotated) - Standard 1.9
+{id:13,domain:'Domain 1: Coaching Ethics',
+text:"A client decides to end their coaching engagement after three sessions. The coach believes significant progress is still possible. What does the ICF Code of Ethics require the coach to do?",
+opts:["Respect the client's right to terminate at any point for any reason and manage the conclusion professionally.","Attempt to persuade the client to continue by sharing the coach's assessment of their potential for growth.","Offer a reduced fee to encourage the client to continue for at least two more sessions.","Request one additional session to provide the client with a formal closure summary and final feedback."],
+answer:0,
+sq:'"Respect all parties\' right to terminate the coaching relationship at any point for any reason during the coaching process subject to the provisions of the agreement."',
+sref:'ICF Code of Ethics (2020), Standard 1.9',
+cr:'Standard 1.9 is unambiguous. The client\'s right to end the relationship at any point for any reason must be respected. The coach\'s belief that more progress is possible does not override this right.',
+wr:['','INCORRECT. Persuading the client to continue by sharing the coach\'s assessment introduces the coach\'s agenda into the client\'s decision. Standard 1.9 does not permit gatekeeping termination.','INCORRECT. Offering a reduced fee to prevent termination is a financial incentive designed to override the client\'s decision. Standard 1.9 requires the coach to respect the decision.','INCORRECT. Requesting an additional session before honouring the termination subtly conditions the ending on a further engagement.']},
+
+// Q14 - Answer: C (originally C) - Standard 1.10
+{id:14,domain:'Domain 1: Coaching Ethics',
+text:"A coach is approached to coach both the CEO and CFO of the same organisation simultaneously in separate confidential engagements. What is the coach's primary ethical consideration?",
+opts:["Whether both clients are willing to pay the same fee, since differential pricing creates a conflict of interest.","Whether the coach has sufficient time to serve both clients at the required level of quality.","Whether holding simultaneous confidential engagements with two senior leaders in the same organisation creates a conflict of interest that must be carefully managed.","Whether the organisation's board has approved both coaching engagements before they commence."],
+answer:2,
+sq:'"Am sensitive to the implications of having multiple contracts and relationships with the same Client(s) and Sponsor(s) at the same time in order to avoid conflict of interest situations."',
+sref:'ICF Code of Ethics (2020), Standard 1.10',
+cr:'Standard 1.10 specifically requires sensitivity to the implications of multiple simultaneous coaching relationships within the same system. Coaching two senior leaders in the same organisation creates inherent conflicts of interest that must be managed through clear agreements and boundaries.',
+wr:['INCORRECT. Fee structure is not the primary ethical consideration Standard 1.10 addresses. The standard focuses on conflicts of interest created by multiple relationships.','INCORRECT. Capacity is a practical consideration but not the primary ethical concern Standard 1.10 addresses. The concern is structural conflict of interest.','','INCORRECT. Board approval is not required by the ICF Code of Ethics. Standard 1.10 places the ethical obligation on the coach.']},
+
+// Q15 - Answer: D (originally A - rotated) - Standards 1.12 + 3.26
+{id:15,domain:'Domain 1: Coaching Ethics',
+text:"A coach refers clients to a colleague in exchange for a fee, while also licensing a proprietary tool to that colleague. Neither arrangement is disclosed to clients. Which two ethical obligations are most clearly breached?",
+opts:["The obligation to maintain client confidentiality and to recognise personal limitations that affect coaching performance.","The obligation to deliver consistent coaching quality and to accurately represent one's credentials and qualifications.","The obligation to make accurate statements about services offered and to commit to ongoing professional development.","The obligation to disclose referral compensation to clients and to honour the intellectual property of others."],
+answer:3,
+sq:'"Disclose to my Clients the potential receipt of compensation, and other benefits I may receive for referring my Clients to third parties." Standard 1.12. "Recognize and honor the contributions and intellectual property of others." Standard 3.26.',
+sref:'ICF Code of Ethics (2020), Standards 1.12 and 3.26',
+cr:'Standard 1.12 requires disclosure of referral compensation to clients. Standard 3.26 addresses intellectual property and transparency about commercial arrangements involving coaching tools. Neither arrangement has been disclosed to the respective clients.',
+wr:['INCORRECT. Standards 1.5 and 2.17 address confidentiality and personal limitations respectively - neither is directly relevant to the undisclosed referral and licensing arrangement described.','INCORRECT. Standards 1.13 and 3.20 address coaching quality consistency and credential representation - not the specific undisclosed referral and licensing arrangement.','INCORRECT. Standards 3.21 and 2.16 address accurate statements and professional development - while broadly relevant, they are not the most directly applicable standards here.','']},
+
+// Q16 - Answer: B (originally B) - Standard 2.16
+{id:16,domain:'Domain 1: Coaching Ethics',
+text:"Which of the following best describes a coach's ongoing professional development obligation according to ICF guidelines?",
+opts:["Complete a minimum number of continuing education hours each year as specified by the ICF credential renewal requirements.","Commit to ongoing personal, professional, and ethical development as a sustained practice throughout their coaching career.","Attend at least one ICF-approved training programme per year to maintain their coaching skills at current standards.","Seek mentor coaching from an ICF Master Certified Coach at regular intervals to ensure continued growth."],
+answer:1,
+sq:'"Commit to excellence through continued personal, professional and ethical development."',
+sref:'ICF Code of Ethics (2020), Standard 2.16',
+cr:'Standard 2.16 describes a broad ongoing commitment to development - not a specific requirement for hours, programmes, or mentor coaching. The standard is about a sustained orientation toward growth, not compliance with a defined metric.',
+wr:['INCORRECT. While ICF credential renewal involves continuing education, Standard 2.16 itself does not specify a minimum number of hours. The standard is broader than a numerical compliance requirement.','','INCORRECT. Standard 2.16 does not specify annual ICF-approved training. The commitment to development is self-directed and ongoing.','INCORRECT. Mentor coaching from an MCC is not specified in Standard 2.16. While valuable, it is one possible form of development - not a requirement of the standard.']},
+
+// Q17 - Answer: A (originally B - rotated) - Standard 1.7
+{id:17,domain:'Domain 1: Coaching Ethics',
+text:"A client mentions that they have been struggling with significant anxiety for several months that is affecting their daily life. The coach is not a mental health professional. What does the ICF Code of Ethics require?",
+opts:["Suggest the client seek support from a qualified mental health professional when this is deemed necessary or appropriate.","Continue coaching and use anxiety-reduction techniques since these fall within the coaching toolkit.","Immediately end the coaching engagement and provide a list of local therapists.","Assess whether the anxiety is severe enough to warrant a referral before taking any action."],
+answer:0,
+sq:'"Suggest my client seek the services of other professionals when deemed necessary or appropriate."',
+sref:'ICF Code of Ethics (2020), Standard 1.7',
+cr:'Standard 1.7 requires coaches to suggest other professional services when appropriate. Significant anxiety affecting daily life is precisely the kind of situation where professional mental health support is appropriate.',
+wr:['','INCORRECT. Using anxiety-reduction techniques positions the coach in a therapeutic role that is outside coaching\'s scope. Standard 1.7 requires the coach to recognise when other professional services are needed.','INCORRECT. Immediately ending the engagement is not required. Standard 1.7 requires suggesting other professional support - referral and coaching can coexist.','INCORRECT. Self-assessment of severity before taking any action delays appropriate support. Standard 1.7 does not require the coach to make a clinical severity assessment.']},
+
+// Q18 - Answer: B (originally B) - Standard 3.25
+{id:18,domain:'Domain 1: Coaching Ethics',
+text:"A prospective client tells a coach they are a member of a religious group the coach personally disagrees with. The coach declines without offering any professional reason. What is the primary ethical concern?",
+opts:["The coach failed to refer the client to a more suitable professional before declining.","The coach's decision may constitute discrimination on the basis of the client's religion.","The coach has the right to decline any engagement and does not need to provide a reason.","The coach's decision reflects a gap in cultural competence that should be addressed through development."],
+answer:1,
+sq:'"Avoid discrimination by maintaining fairness and equality in all activities and operations... This includes, but is not limited to, discrimination on the basis of... religion..."',
+sref:'ICF Code of Ethics (2020), Standard 3.25',
+cr:'Standard 3.25 explicitly lists religion as a protected characteristic. Declining to coach someone solely on the basis of their religious affiliation is discrimination - regardless of the coach\'s personal views.',
+wr:['INCORRECT. Standard 1.7 addresses referrals to other professionals when client needs exceed the coach\'s scope - it does not address discriminatory refusal to engage.','','INCORRECT. Standard 1.9 addresses the right to terminate an existing coaching relationship - not the right to decline new clients for discriminatory reasons.','INCORRECT. While cultural competence development may be relevant, Standard 2.16 addresses ongoing professional development - not discriminatory practice. The most direct standard is 3.25.']},
+
+// ═══════════ DOMAIN 2: DEFINITION & BOUNDARIES (Q19-Q36) ═══════════════════
+
+// Q19 - Answer: B (originally B) - Coaching vs consulting
+{id:19,domain:'Domain 2: Definition and Boundaries of Coaching',
+text:"Which of the following best distinguishes coaching from consulting?",
+opts:["Coaching is delivered by credentialled professionals while consulting is available to anyone with relevant experience.","Coaching draws on the client's own thinking to generate solutions, while consulting provides expert advice and recommendations.","Coaching focuses on personal development while consulting focuses exclusively on organisational performance.","Coaching uses open questions and consulting uses structured frameworks - the difference is methodological only."],
+answer:1,
+sq:'ICF Core Competencies (2019), Competency 1.6 - Maintains the distinctions between coaching, consulting, psychotherapy and other support professions.',
+sref:'ICF Core Competencies (2019), Competency 1.6',
+cr:'The defining distinction is where solutions come from. In coaching, the client is the source of insight and solutions. In consulting, the consultant provides expert analysis, advice, and recommendations.',
+wr:['INCORRECT. Credentials do not define the coaching-consulting distinction. Both can be provided by credentialled professionals or experienced practitioners.','','INCORRECT. Coaching is not limited to personal development - it explicitly includes professional and organisational contexts. Consulting is also not limited to organisational performance.','INCORRECT. The distinction is not purely methodological. The fundamental difference is whether the practitioner provides expert solutions or facilitates the client\'s own.']},
+
+// Q20 - Answer: D (originally B - rotated) - Daily functioning referral
+{id:20,domain:'Domain 2: Definition and Boundaries of Coaching',
+text:"According to ICF guidelines, what is the primary indicator that a coach should consider referring a client to a mental health professional?",
+opts:["The client mentions they have seen a therapist in the past.","The client expresses negative emotions during coaching sessions.","The coach feels personally affected by the client's situation.","The client's presenting issue is interfering with their daily functioning professionally, personally, or socially."],
+answer:3,
+sq:'"When the problem gets in the way of everyday functioning (professionally, personally or socially) you should make a referral to a mental health professional."',
+sref:'ICF White Paper: Referring a Client to Therapy (2018)',
+cr:'The ICF White Paper identifies interference with daily functioning as the primary referral indicator. This is the clearest and most actionable threshold the White Paper provides.',
+wr:['INCORRECT. A history of therapy is not a referral indicator. Many well-functioning people have engaged in therapy. The indicator is current interference with daily functioning.','INCORRECT. Expressing negative emotions during coaching is normal and expected. The referral threshold is interference with daily functioning - not emotional expression.','INCORRECT. While coach-side reactions are important signals, the PRIMARY referral indicator in the ICF White Paper is the client\'s level of daily functioning.','']},
+
+// Q21 - Answer: A (originally A) - Coaching vs mentoring
+{id:21,domain:'Domain 2: Definition and Boundaries of Coaching',
+text:"A client asks their coach to share what the coach would do if they were in the client's situation. The coach has relevant experience. What is the most coaching-aligned response?",
+opts:["Acknowledge the request and redirect toward the client's own thinking, since coaching draws on the client's wisdom rather than the coach's.","Share personal experience directly since the client has explicitly requested it.","Offer to switch to a mentoring mode for this session since the client's need is legitimate.","Ask the client why they want the coach's opinion before deciding whether to share it."],
+answer:0,
+sq:'ICF Core Competencies (2019), Competency 1.6; ICF Preamble - coaching partners with clients in a thought-provoking and creative process that inspires them to maximise their own potential.',
+sref:'ICF Core Competencies (2019), Competency 1.6 and Preamble',
+cr:'Coaching draws on the client\'s own resources, thinking, and wisdom. When a client requests the coach\'s personal experience or advice, the coaching response is to acknowledge the request and redirect toward the client\'s own thinking.',
+wr:['','INCORRECT. Sharing personal experience because the client requests it shifts the session from coaching to mentoring without a formal change in the agreed engagement.','INCORRECT. Switching to mentoring mode within a coaching session without a proper agreement renegotiation blurs the professional boundary.','INCORRECT. While curiosity about the client\'s motivation can be useful, this response uses a question to delay the coaching obligation. The clearest coaching response is to acknowledge and redirect.']},
+
+// Q22 - Answer: C (originally B - rotated) - Referral process
+{id:22,domain:'Domain 2: Definition and Boundaries of Coaching',
+text:"According to ICF guidelines, what does making a referral to a mental health professional involve?",
+opts:["Ending the coaching engagement and handing over the client's notes to the receiving therapist.","Providing the client with a list of qualified therapists in their area and recommending they make contact.","Inviting discussion about referral, co-creating options with the client, and empowering the client to take action.","Suspending coaching until the client has completed a minimum number of therapy sessions."],
+answer:2,
+sq:'"Making a referral means inviting a client to discuss referral, cocreating options, and empowering the client to take action by identifying resources or making an appointment."',
+sref:'ICF White Paper: Referring a Client to Therapy (2018)',
+cr:'The ICF White Paper defines referral as an empowering, collaborative process - not a unilateral coach decision or an administrative handover. The client retains agency throughout.',
+wr:['INCORRECT. Ending coaching and transferring notes is not how the ICF defines referral. Referral does not automatically mean the end of coaching.','INCORRECT. Providing a list of therapists and leaving the client to act alone is not a co-created process. The ICF White Paper describes referral as an empowerment process.','','INCORRECT. Suspending coaching until therapy is completed is not supported by ICF guidelines. Coaching and therapy can run in parallel.']},
+
+// Q23 - Answer: B (originally B) - Coaching vs therapy past
+{id:23,domain:'Domain 2: Definition and Boundaries of Coaching',
+text:"A client wants to explore how their childhood relationship with their parents is shaping their current leadership style. Is this appropriate for coaching?",
+opts:["No - any exploration of childhood experiences belongs exclusively in therapy.","Yes - coaching can explore the past as context for present and future growth, provided the focus remains on moving forward.","Yes - coaching is unlimited in scope and can address any topic the client raises regardless of its clinical dimensions.","No - leadership coaching should focus only on professional skills and workplace behaviours."],
+answer:1,
+sq:'"Coaching acknowledges the past as context but focuses primarily on moving toward the future."',
+sref:'ICF White Paper: Referring a Client to Therapy (2018)',
+cr:'The ICF White Paper acknowledges that coaching can explore the past as context - the key distinction is that the primary orientation remains forward-focused. Exploring childhood patterns to understand present leadership behaviour is within coaching\'s scope provided the work stays anchored in present insight and future growth.',
+wr:['INCORRECT. The ICF does not prohibit any discussion of the past in coaching. The distinction is about depth of exploration and whether the work becomes therapeutic in nature.','','INCORRECT. Coaching is not unlimited in scope. The ICF defines coaching as distinct from therapy and identifies specific indicators for referral.','INCORRECT. Leadership coaching is not limited to professional skills. The ICF definition explicitly includes personal potential.']},
+
+// Q24 - Answer: D (originally B - rotated) - Signs mental health
+{id:24,domain:'Domain 2: Definition and Boundaries of Coaching',
+text:"A client has missed two consecutive sessions without explanation and, when they do appear, speaks very slowly, has difficulty concentrating, and says everything feels 'heavy and grey.' These signs have persisted for four weeks. What is the most appropriate response?",
+opts:["Explore the client's experience with curiosity and use motivational coaching techniques to help them reengage.","Give the client space by reducing session frequency until they feel ready to reengage with their coaching goals.","Reframe the coaching agenda around energy management and wellbeing since these are within coaching's scope.","Acknowledge the signs with care and, given their persistence across multiple areas of functioning, encourage the client to seek professional mental health support."],
+answer:3,
+sq:'"When watching for a cluster of signs, notice the duration, frequency, and intensity of the symptoms."',
+sref:'ICF White Paper: Referring a Client to Therapy (2018)',
+cr:'The cluster of signs - withdrawal, psychomotor slowing, difficulty concentrating, anhedonia persisting for four weeks - meets the ICF White Paper\'s threshold for encouraging professional support.',
+wr:['INCORRECT. Applying motivational coaching techniques to a client showing possible clinical signs is inappropriate. The ICF White Paper cautions against continuing to use coaching tools as if clinical symptoms were a coaching challenge.','INCORRECT. Reducing session frequency addresses the engagement logistics - not the client\'s wellbeing. The signs present are sufficient to warrant encouraging professional support now.','INCORRECT. Reframing the coaching agenda to address symptoms that may have clinical significance places the coach in a therapeutic role outside their scope.','']},
+
+// Q25 - Answer: C (originally C) - Group coaching
+{id:25,domain:'Domain 2: Definition and Boundaries of Coaching',
+text:"How does the ICF define the client in a group coaching engagement?",
+opts:["The individual who is most vocal and engaged during group sessions.","The organisation or sponsor that contracted and is paying for the group coaching programme.","The group as a whole, with the coach serving the collective system rather than individuals separately.","Each individual member of the group equally, with the coach managing individual needs simultaneously."],
+answer:2,
+sq:'ICF Core Competencies (2019) - in group coaching, the client is the group as a whole system.',
+sref:'ICF Core Competencies (2019)',
+cr:'In group or team coaching, the ICF defines the client as the collective - the group as a system. The coach serves the group\'s development and dynamics, not individual members in isolation.',
+wr:['INCORRECT. The most vocal participant is not the client. Defining the client as an individual based on their level of engagement misrepresents the group coaching model.','INCORRECT. The sponsor or organisation is the client in the contractual sense but not in the coaching sense. In group coaching the group itself is the coaching client.','','INCORRECT. While individual members have needs, managing each individually simultaneously describes individual coaching - not group coaching.']},
+
+// Q26 - Answer: A (originally C - rotated) - Coaching definition NOT
+{id:26,domain:'Domain 2: Definition and Boundaries of Coaching',
+text:"Which of the following is not part of the ICF's formal definition of coaching?",
+opts:["Providing structured feedback and expert guidance.","Partnering with clients.","A thought-provoking and creative process.","Inspiring clients to maximise their potential."],
+answer:0,
+sq:'"ICF defines coaching as partnering with clients in a thought-provoking and creative process that inspires them to maximize their personal and professional potential."',
+sref:'ICF Core Competencies (2019), Preamble',
+cr:'Providing structured feedback and expert guidance describes consulting or mentoring - not coaching. The ICF definition contains no reference to feedback provision or expert guidance.',
+wr:['','INCORRECT. "Partnering with clients" IS part of the ICF definition.','INCORRECT. "A thought-provoking and creative process" IS part of the ICF definition.','INCORRECT. "Inspiring clients to maximise their potential" IS part of the ICF definition.']},
+
+// Q27 - Answer: B (originally B) - Stuck in past
+{id:27,domain:'Domain 2: Definition and Boundaries of Coaching',
+text:"A client has spent the last four sessions describing the same painful event from their past and is unable to move forward. According to ICF guidelines, what does this pattern most indicate?",
+opts:["The client needs more time - the coach should continue exploring the event until insight emerges.","The client may require therapeutic support, since being stuck on past incidents is identified as a referral indicator.","The coach should change their questioning approach to help the client shift their perspective on the event.","The coaching agenda needs to be reset with new goals that do not involve exploring the past."],
+answer:1,
+sq:'"If the client moves into being stuck about a past incident and cannot seem to get past it, then therapy is likely required."',
+sref:'ICF White Paper: Referring a Client to Therapy (2018), Not Making Progress',
+cr:'The ICF White Paper explicitly identifies being stuck on past incidents as a referral indicator. Four sessions returning to the same event without forward movement is precisely the pattern the White Paper describes.',
+wr:['INCORRECT. Continuing to explore the same event in the hope that insight will eventually emerge is a therapeutic approach - not a coaching one. The White Paper identifies this pattern as indicating the client needs more than coaching can provide.','','INCORRECT. Changing the questioning approach may help in some cases, but four sessions of the same stuck pattern has crossed the threshold for referral consideration.','INCORRECT. Resetting the agenda with new goals does not address the underlying issue - the client\'s inability to move past a specific event.']},
+
+// Q28 - Answer: C (originally B - rotated) - Coaching vs counselling
+{id:28,domain:'Domain 2: Definition and Boundaries of Coaching',
+text:"Which of the following most accurately describes how counselling differs from coaching in its approach to client difficulties?",
+opts:["Counselling focuses on short-term problem solving while coaching takes a longer-term developmental view.","Counselling addresses personal issues and coaching addresses professional issues - the subject matter is the defining distinction.","Counselling examines emotional difficulties to support healing and recovery, while coaching focuses on performance and future potential.","Counselling requires clinical diagnosis before beginning, while coaching begins immediately without assessment."],
+answer:2,
+sq:'"The purpose of coaching is frequently about performance improvement, learning, or development in some area of life while therapy often dives into deep-seated emotional issues to work on personal healing or trauma recovery."',
+sref:'ICF White Paper: Referring a Client to Therapy (2018)',
+cr:'The ICF White Paper identifies purpose and focus as the primary distinctions. Counselling/therapy examines emotional difficulties to support healing. Coaching focuses on performance, learning, and future potential.',
+wr:['INCORRECT. Duration is not the defining distinction between coaching and counselling. Both can be short or long-term depending on the client\'s needs.','INCORRECT. Both coaching and counselling can address personal and professional issues. The ICF White Paper defines the distinction in terms of purpose and focus - not the subject matter.','','INCORRECT. Clinical diagnosis is not universally required before counselling begins. The defining distinction is about focus, purpose, and the population served.']},
+
+// Q29 - Answer: D (originally B - rotated) - Virtual coaching ethics
+{id:29,domain:'Domain 2: Definition and Boundaries of Coaching',
+text:"A coach conducting sessions via video call realises they have been inadvertently recording sessions through their platform's auto-record feature without informing clients. What should the coach do?",
+opts:["Delete all recordings immediately and continue coaching without mentioning the issue to clients.","Review the recordings for coaching insights and then delete them before informing clients.","Check whether the platform's terms of service allow the recordings before deciding what action to take.","Inform clients that recordings were made, explain how they will be handled, and ensure future sessions are conducted with clear agreement about recording."],
+answer:3,
+sq:'"Maintain, store and dispose of any records, including electronic files and communications, created during my professional interactions in a manner that promotes confidentiality, security and privacy and complies with any applicable laws and agreements."',
+sref:'ICF Code of Ethics (2020), Standard 1.7',
+cr:'Standard 1.7 requires coaches to manage electronic records in a manner that promotes confidentiality. When an error has occurred, the ethical response is transparency with clients, proper handling of the recordings, and ensuring future sessions proceed with clear agreement.',
+wr:['INCORRECT. Deleting recordings and saying nothing fails the transparency obligation. Clients have a right to know that recordings were made without their consent.','INCORRECT. Reviewing recordings made without consent - even before deleting them - is a further violation of the client\'s confidentiality.','INCORRECT. Platform terms of service address the coach\'s relationship with the platform provider - not the coach\'s ethical obligation to clients.','']},
+
+// Q30 - Answer: A (originally B - rotated) - Coaching tools
+{id:30,domain:'Domain 2: Definition and Boundaries of Coaching',
+text:"A coach wants to help a client identify their core values as a foundation for their career decisions. Which coaching approach is most appropriate for this purpose?",
+opts:["Use a values clarification exercise that invites the client to explore and articulate what matters most to them.","Administer a standardised personality assessment and use the results to identify the client's values profile.","Share the coach's own value hierarchy as a model for the client to compare against and adapt.","Assign the client research homework on common value frameworks before the next session."],
+answer:0,
+sq:'"Knowledge of a variety of coaching techniques, tools, and resources."',
+sref:'ICF ACC Exam Preparation Guide, Domain 3',
+cr:'A values clarification exercise directly invites the client to explore and articulate their own values - consistent with the ICF coaching approach of drawing on the client\'s own wisdom.',
+wr:['','INCORRECT. A standardised personality assessment identifies personality traits - not necessarily core values. It positions the coach as an assessor rather than facilitating the client\'s own self-discovery.','INCORRECT. Sharing the coach\'s value hierarchy introduces the coach\'s framework as a model for the client to adapt. This is a mentoring or advisory approach - not a coaching one.','INCORRECT. Assigning research homework on value frameworks is an educational approach. It positions the client as a student rather than inviting direct exploration of their own values.']},
+
+// Q31 - Answer: C (originally B - rotated) - Motivation and goal setting
+{id:31,domain:'Domain 2: Definition and Boundaries of Coaching',
+text:"A client has set a goal but makes no progress between sessions. The client says the goal feels important but they keep getting 'distracted.' What should the coach explore first?",
+opts:["Whether the client's schedule is too full to accommodate the actions required for the goal.","Whether the client needs a more structured accountability system to support consistent action.","What the goal genuinely means to the client and whether it is truly theirs or driven by external expectations.","Whether the client's skills are sufficient to achieve the goal without additional training."],
+answer:2,
+sq:'ICF Core Competencies (2019), Competency 7.3 - Asks questions about the client\'s way of thinking, values, needs, wants and beliefs; Competency 7.8 - Helps client identify factors influencing current patterns.',
+sref:'ICF Core Competencies (2019), Competency 7.3 and 7.8',
+cr:'Before redesigning systems or assessing skills, the coaching response to persistent non-action is to explore meaning and motivation at a deeper level. A goal that feels important but generates no action often signals a disconnect between the stated goal and the client\'s genuine values or motivation.',
+wr:['INCORRECT. Schedule analysis addresses logistics - not the underlying motivation issue. If the goal is genuinely the client\'s own, they typically find time.','INCORRECT. Accountability systems address the mechanics of follow-through. Before adding structure, the coach needs to understand whether the goal itself is genuine and meaningful.','','INCORRECT. Skills assessment is relevant to action planning but not to understanding why a meaningful goal generates no momentum.']},
+
+// Q32 - Answer: C (originally C) - Life coaching scope
+{id:32,domain:'Domain 2: Definition and Boundaries of Coaching',
+text:"A client working with a life coach wants to explore their spirituality and sense of life purpose. Is this within the scope of coaching?",
+opts:["No - spirituality and life purpose are religious matters best addressed by clergy or spiritual directors.","No - life coaching is limited to practical goal setting and does not extend to existential or spiritual topics.","Yes - coaching explicitly includes supporting clients to maximise their personal potential, which can encompass spiritual and existential dimensions.","Yes - but only if the coach has specific training in spiritual direction or existential philosophy."],
+answer:2,
+sq:'"ICF defines coaching as partnering with clients in a thought-provoking and creative process that inspires them to maximize their personal and professional potential."',
+sref:'ICF Core Competencies (2019), Preamble',
+cr:'The ICF definition of coaching explicitly references personal potential without restricting the topics that can be explored. Spirituality and life purpose fall squarely within the domain of personal development and meaning-making that coaching supports.',
+wr:['INCORRECT. The ICF does not restrict coaching from engaging with spirituality or life purpose. These are not exclusively religious matters.','INCORRECT. Life coaching is not limited to practical goal-setting. The ICF definition is broad and encompasses the full range of human potential.','','INCORRECT. Specific training in spiritual direction or existential philosophy is not required. The coach facilitates the client\'s own exploration - they are not required to be an expert in the content area.']},
+
+// Q33 - Answer: A (originally B - rotated) - Referral empowerment
+{id:33,domain:'Domain 2: Definition and Boundaries of Coaching',
+text:"When encouraging a client to seek mental health support, which approach is most consistent with ICF guidelines?",
+opts:["Raise the possibility collaboratively, explore options together, and support the client in taking action while respecting their autonomy.","Tell the client clearly that they need therapy and that coaching cannot continue until they have sought professional help.","Provide the client with a therapist's contact details and make the appointment on their behalf to reduce the barrier to action.","Wait for the client to raise the topic of additional support before discussing referral to avoid damaging the coaching relationship."],
+answer:0,
+sq:'"Making a referral means inviting a client to discuss referral, cocreating options, and empowering the client to take action."',
+sref:'ICF White Paper: Referring a Client to Therapy (2018)',
+cr:'The ICF White Paper describes referral as a collaborative, empowering process. The coach raises the possibility, explores options together with the client, and supports them to take action - without removing their agency.',
+wr:['','INCORRECT. Telling the client they need therapy and conditioning coaching on therapy attendance is directive and removes the client\'s autonomy.','INCORRECT. Making the appointment on the client\'s behalf removes the client\'s agency from a decision that belongs to them.','INCORRECT. Waiting for the client to raise the topic places an unfair burden on the client. The coach has an active obligation to raise the possibility when there is genuine concern.']},
+
+// Q34 - Answer: D (originally B - rotated) - Coaching boundaries advice
+{id:34,domain:'Domain 2: Definition and Boundaries of Coaching',
+text:"During a coaching session a client asks their coach: 'What do you think I should do?' The most coaching-aligned response is to:",
+opts:["Share an honest opinion since the client has explicitly requested the coach's view.","Explain that coaches never give opinions and redirect to a different question.","Offer two options for the client to choose between based on the coach's professional experience.","Acknowledge the question and invite the client to explore what they already know and think about the situation."],
+answer:3,
+sq:'ICF Core Competencies (2019), Competency 7 - Evokes Awareness through questions; Preamble - coaching draws on the client\'s own wisdom.',
+sref:'ICF Core Competencies (2019), Competency 7 and Preamble',
+cr:'Coaching draws on the client\'s own thinking and wisdom. When a client asks "what should I do?", the coaching response is to acknowledge the question and turn it back toward the client\'s own knowledge and perspective.',
+wr:['INCORRECT. Sharing an opinion because the client requests it shifts the session from coaching to advising. The coaching role is to facilitate the client\'s own insight.','INCORRECT. Saying coaches "never give opinions" is overstated and can feel dismissive. The coaching response is to redirect toward the client\'s own thinking with warmth and curiosity.','INCORRECT. Offering two options based on the coach\'s experience is a consulting approach. It introduces the coach\'s framework as the basis for the client\'s decision.','']},
+
+// Q35 - Answer: A (originally B - rotated) - Coaching populations
+{id:35,domain:'Domain 2: Definition and Boundaries of Coaching',
+text:"According to the ICF White Paper, which population does coaching primarily serve?",
+opts:["Well-functioning individuals who want to improve their performance, learning, or development.","Individuals experiencing psychological disorders who want to improve their daily functioning.","People in crisis who need immediate support before transitioning to therapeutic care.","Organisations seeking to improve team performance through structured intervention programmes."],
+answer:0,
+sq:'"Coaching tends to work with well-functioning individuals whereas therapy work tends to be for individuals with some level of dysfunction or disorder."',
+sref:'ICF White Paper: Referring a Client to Therapy (2018)',
+cr:'The ICF White Paper explicitly identifies well-functioning individuals as coaching\'s primary population. The focus is on improving performance, learning, and development - not on treating dysfunction or disorder.',
+wr:['','INCORRECT. Individuals experiencing psychological disorders are the primary population for therapy - not coaching. The ICF White Paper draws this distinction clearly.','INCORRECT. Crisis intervention is not within coaching\'s scope. People in acute crisis require immediate clinical support.','INCORRECT. While organisations do engage coaches for team performance, this option describes a subset of coaching applications rather than the primary population as defined by the ICF White Paper.']},
+
+// Q36 - Answer: C (originally B - rotated) - Scaling questions tool
+{id:36,domain:'Domain 2: Definition and Boundaries of Coaching',
+text:"A coach asks a client: 'On a scale of 1 to 10, how confident are you that you will complete this commitment?' The client says 6. The coach then asks: 'What would make it a 7?' This technique most demonstrates:",
+opts:["Competency 3 - establishing clear measures of success for the session's outcomes.","Competency 6 - reflecting back the client's communication to ensure understanding.","Competency 7 - using a scaling question as a coaching tool to evoke client awareness and self-reflection.","Competency 8 - helping the client design more effective accountability measures."],
+answer:2,
+sq:'"Knowledge of a variety of coaching techniques, tools, and resources."',
+sref:'ICF ACC Exam Preparation Guide; ICF Core Competencies (2019), Competency 7',
+cr:'Scaling questions are a recognised coaching tool used to evoke awareness and self-reflection. The follow-up question "What would make it a 7?" invites the client to identify what would shift their confidence - Competency 7 in action.',
+wr:['INCORRECT. Competency 3 addresses establishing the coaching agreement and measures of success at the session level. A scaling question about commitment confidence is not a session-contracting activity.','INCORRECT. Competency 6 involves reflecting or summarising what the client has communicated. A scaling question is a generative, insight-evoking tool - not a reflection of the client\'s prior communication.','','INCORRECT. While scaling can inform accountability, asking a confidence scale question is primarily a Competency 7 awareness tool - not a Competency 8 accountability design technique.']},
+
+// ═══════════ DOMAIN 3: COACHING COMPETENCIES (Q37-Q60) ════════════════════
+
+// Q37 - Answer: C (originally B - rotated) - C1 conflict of interest
+{id:37,domain:'Domain 3: Coaching Competencies, Strategies and Techniques',
+text:"A coach realises mid-session that they have a personal financial investment in a company their client is considering joining. What should the coach do?",
+opts:["Continue the session normally since the investment is personal and does not affect the coaching.","End the session and terminate the coaching relationship to avoid any appearance of impropriety.","Disclose the conflict of interest to the client immediately and determine together whether the engagement can continue.","Make a mental note to monitor the situation and disclose only if the conflict becomes significant."],
+answer:2,
+sq:'ICF Core Competencies (2019), Competency 1 - Demonstrates Ethical Practice; ICF Code of Ethics, Standards 1.1 and 1.10.',
+sref:'ICF Core Competencies (2019), Competency 1',
+cr:'Competency 1 requires coaches to demonstrate personal integrity and honesty. When a conflict of interest exists, immediate disclosure and a collaborative determination of how to proceed is the ethically required response.',
+wr:['INCORRECT. A personal financial stake in an organisation the client is considering joining is a direct conflict of interest - not a neutral background factor. Continuing without disclosure fails the integrity requirement of Competency 1.','INCORRECT. Immediate termination is not required. The ICF standard calls for disclosure and dialogue - the engagement may be able to continue once the conflict has been surfaced and agreed upon.','','INCORRECT. Monitoring and conditional disclosure postpones an obligation that exists now. The coach is already in a conflict of interest situation.']},
+
+// Q38 - Answer: D (originally C - rotated) - C2 preparation
+{id:38,domain:'Domain 3: Coaching Competencies, Strategies and Techniques',
+text:"Before a session a coach reviews their notes, sets an intention to be fully present, and takes five minutes to clear their mind from a stressful day. Which Competency 2 sub-behavior does this most demonstrate?",
+opts:["2.3 - Develops an ongoing reflective practice to enhance one's coaching.","2.2 - Engages in ongoing learning and development as a coach.","2.6 - Develops and maintains the ability to regulate one's emotions.","2.7 - Mentally and emotionally prepares for sessions."],
+answer:3,
+sq:'ICF Core Competencies (2019), Competency 2.7 - Mentally and emotionally prepares for sessions.',
+sref:'ICF Core Competencies (2019), Competency 2.7',
+cr:'Sub-behavior 2.7 specifically addresses mental and emotional preparation before sessions. Reviewing notes, setting an intention to be present, and clearing the mind from prior stressors directly embodies this sub-behavior.',
+wr:['INCORRECT. Sub-behavior 2.3 addresses reflective practice - reflecting on coaching to improve over time. Pre-session preparation is a different activity from ongoing reflective practice.','INCORRECT. Sub-behavior 2.2 addresses engagement in ongoing learning and development. Post-session journaling is a reflective practice (2.3) rather than a formal learning activity (2.2).','INCORRECT. Sub-behavior 2.6 addresses the ability to regulate emotions during coaching. Pre-session preparation is specifically addressed by 2.7.','']},
+
+// Q39 - Answer: C (originally B - rotated) - C3 measures of success
+{id:39,domain:'Domain 3: Coaching Competencies, Strategies and Techniques',
+text:"At the start of a new engagement a coach and client agree on a coaching goal but do not establish how they will know when the goal has been achieved. What has the coach failed to do?",
+opts:["Partner with the client to identify what they want to accomplish today before exploring further.","Partner with the client to establish an overall coaching plan and goals for the engagement.","Partner with the client to define what success looks like for what they want to accomplish.","Reach agreement with the client on the specific parameters and logistics of the coaching relationship."],
+answer:2,
+sq:'ICF Core Competencies (2019), Competency 3.8 - Partners with the client to define or reconfirm measures of success for what the client wants to accomplish in the coaching engagement or individual session.',
+sref:'ICF Core Competencies (2019), Competency 3.8',
+cr:'Sub-behavior 3.8 specifically requires establishing measures of success - how the client will know they have achieved what they set out to achieve. A coaching goal without success measures is incomplete under Competency 3.',
+wr:['INCORRECT. Sub-behavior 3.6 addresses identifying what the client wants to accomplish in each session - a session-level agreement, not an engagement-level one.','INCORRECT. Sub-behavior 3.4 addresses establishing the overall coaching plan and goals - which was done. The gap is in defining how success will be measured.','','INCORRECT. Sub-behavior 3.3 addresses logistics, fees, scheduling, and duration - not success measurement.']},
+
+// Q40 - Answer: A (originally B - rotated) - C3 session agreement
+{id:40,domain:'Domain 3: Coaching Competencies, Strategies and Techniques',
+text:"A client arrives at a session saying they want to talk about something completely different from their established coaching goal. What should the coach do?",
+opts:["Partner with the client to identify what they want to accomplish today and proceed in the direction the client indicates.","Remind the client of their agreed goal and redirect the session toward it.","Explore the new topic for the first fifteen minutes and then return to the agreed goal.","Ask the client whether the new topic is more important than their original goal before proceeding."],
+answer:0,
+sq:'"Partners with the client to identify or reconfirm what they want to accomplish in the session" and "Continues coaching in the direction of the client\'s desired outcome unless the client indicates otherwise."',
+sref:'ICF Core Competencies (2019), Competency 3.6 and 3.10',
+cr:'Competency 3.6 requires the coach to partner with the client on each session\'s agenda. Competency 3.10 continues coaching in the client\'s desired direction unless the client indicates otherwise.',
+wr:['','INCORRECT. Redirecting the client toward the established goal overrides the client\'s expressed agenda for today\'s session. Competency 3.10 is explicit - the coach follows the client\'s desired direction.','INCORRECT. Allocating fifteen minutes to the new topic and then returning to the established goal imposes a time structure on the client\'s agenda that the client has not agreed to.','INCORRECT. Asking the client to evaluate which topic is more important introduces an evaluative comparison the client has not requested.']},
+
+// Q41 - Answer: C (originally B - rotated) - C4 cultural adapt
+{id:41,domain:'Domain 3: Coaching Competencies, Strategies and Techniques',
+text:"A client from a culture that values indirect communication and rarely expresses disagreement openly has been nodding along throughout the session. The coach senses the client may not be fully engaged. What is the most appropriate response?",
+opts:["Ask the client directly whether they are finding the session useful.","Continue as normal since the client's body language indicates agreement and engagement.","Adapt the coaching approach to create more space for the client's own voice and invite them to lead the next part of the conversation.","Raise the cultural dynamic explicitly by asking the client to explain how people in their culture typically communicate."],
+answer:2,
+sq:'"Demonstrates respect for the client\'s identity, perceptions, style and language and adapts one\'s coaching to the client."',
+sref:'ICF Core Competencies (2019), Competency 4.2',
+cr:'Competency 4.2 requires the coach to adapt their approach to the client\'s identity and communication style. When indirect communication norms may be suppressing genuine engagement, the coaching response is to create more space and invite the client to lead.',
+wr:['INCORRECT. Asking "are you finding this useful?" is a direct evaluative question that may itself conflict with indirect communication norms. A client who avoids direct disagreement may answer "yes" regardless of their actual experience.','INCORRECT. Interpreting nodding as agreement and engagement ignores the cultural context the coach has already sensed. Competency 4.2 requires actively adapting to the client\'s identity and style.','','INCORRECT. Asking the client to explain their culture\'s communication norms is intrusive and positions the client as a cultural informant rather than a coaching client.']},
+
+// Q42 - Answer: D (originally B - rotated) - C4 acknowledging
+{id:42,domain:'Domain 3: Coaching Competencies, Strategies and Techniques',
+text:"A client shares a creative solution to their challenge that the coach privately thinks will not work. How should the coach respond?",
+opts:["Share the concern honestly to save the client from potential failure.","Ask a question that leads the client to discover the flaw in their thinking independently.","Affirm the idea enthusiastically to maintain a positive coaching atmosphere.","Acknowledge and respect the client's insight and invite them to explore it further."],
+answer:3,
+sq:'"Acknowledges and respects the client\'s unique talents, insights and work in the coaching process."',
+sref:'ICF Core Competencies (2019), Competency 4.3',
+cr:'Competency 4.3 requires the coach to acknowledge and respect the client\'s insights. The client\'s creative solution deserves genuine acknowledgement - and the coaching response is to explore it with the client, not to evaluate it against the coach\'s judgment.',
+wr:['INCORRECT. Sharing the coach\'s concern substitutes the coach\'s judgment for the client\'s. Unless asked, the coach\'s private assessment of a client\'s idea is not appropriate to introduce.','INCORRECT. Leading the client to "discover" the flaw through carefully directed questions is manipulative - it creates the appearance of coaching while actually delivering the coach\'s conclusion.','INCORRECT. Enthusiastic affirmation without genuine acknowledgement is hollow and not what Competency 4.3 requires. The standard calls for genuine respect and curiosity.','']},
+
+// Q43 - Answer: B (originally B - LONG question) - C5 whole person
+{id:43,domain:'Domain 3: Coaching Competencies, Strategies and Techniques',
+text:"Mid-session, a focused executive suddenly says quietly: 'I sometimes wonder if any of this actually matters.' They immediately add: 'Sorry - ignore that. Where were we?' What should the coach do?",
+opts:["Follow the client's lead and return to the original agenda since the client has redirected the session.","Acknowledge what the client expressed and gently invite them to say more, rather than returning to the agenda immediately.","Note the comment and plan to explore it at the start of the next session when more time is available.","Ask the client directly whether they want to continue with the agenda or explore the question they just raised."],
+answer:1,
+sq:'"Acts in response to the whole person of the client (the who)" and "Partners with the client by supporting the client to choose what happens in this session."',
+sref:'ICF Core Competencies (2019), Competency 5.7 and 5.9',
+cr:'Sub-behavior 5.7 requires the coach to act in response to the whole person - not just the task. When a client makes a statement of existential weight and immediately tries to dismiss it, the coaching response is to honour what was expressed by acknowledging it and gently creating space.',
+wr:['INCORRECT. Following the client\'s instruction to "ignore that" honours the surface-level request but abandons the whole-person presence Competency 5.7 requires. The client\'s dismissal may itself be worth exploring.','','INCORRECT. Deferring to the next session treats the moment as logistical rather than as a significant expression that deserves presence now.','INCORRECT. Offering a binary choice structures the client\'s response before they have had space to simply be with what they expressed. Sub-behavior 5.9 requires supporting the client to choose - not providing a forced choice between two pre-defined options.']},
+
+// Q44 - Answer: A (originally B - rotated) - C5 not knowing
+{id:44,domain:'Domain 3: Coaching Competencies, Strategies and Techniques',
+text:"A client describes a situation the coach finds genuinely confusing and difficult to follow. The coach is uncertain what to ask next. What does Competency 5 suggest the coach do?",
+opts:["Remain comfortable with the uncertainty, stay present with the client, and trust that the right response will emerge.","Ask the client to summarise their situation more clearly so the coach can formulate a useful question.","Reflect back what the coach understood to confirm they have grasped the key points before proceeding.","Acknowledge the confusion and suggest taking a short break to allow both coach and client to regroup."],
+answer:0,
+sq:'"Is comfortable working in a space of not knowing."',
+sref:'ICF Core Competencies (2019), Competency 5.5',
+cr:'Sub-behavior 5.5 explicitly requires the coach to be comfortable working in a space of not knowing. Uncertainty about what to ask next is precisely the kind of moment this sub-behavior addresses. Remaining present and trusting the process is the coaching response.',
+wr:['','INCORRECT. Asking the client to summarise more clearly centres the coach\'s need for clarity over the client\'s experience. Competency 5 requires the coach to manage their own uncertainty - not to resolve it at the client\'s expense.','INCORRECT. Reflecting back to confirm understanding may be useful in some contexts. But when the issue is the coach\'s discomfort with not knowing, reflecting back is a technique used to manage the coach\'s own uncertainty.','INCORRECT. Suggesting a break because the coach feels confused places the coach\'s cognitive state above the client\'s session. Competency 5 requires the coach to hold uncertainty - not interrupt the session to resolve it.']},
+
+// Q45 - Answer: C (originally C) - C6 not interrupting
+{id:45,domain:'Domain 3: Coaching Competencies, Strategies and Techniques',
+text:"A client is mid-sentence when the coach suddenly thinks of a powerful question. What should the coach do?",
+opts:["Ask the question immediately since powerful questions should not be lost.","Allow the client to finish speaking before asking the question.","Make a mental note and ask the question if it still seems relevant after the client finishes.","Write the question down so it can be asked at the most strategic moment in the session."],
+answer:2,
+sq:'"Allows the client to complete speaking without interrupting unless there is a stated coaching purpose to do so."',
+sref:'ICF Core Competencies (2019), Competency 6.8',
+cr:'Sub-behavior 6.8 requires the coach not to interrupt. More importantly, allowing the client to finish speaking often makes the coach\'s pre-formed question irrelevant - because what the client says next is more important than what the coach thought of. Making a mental note and reassessing after the client finishes honours both 6.8 and the possibility that the question will evolve.',
+wr:['INCORRECT. Interrupting mid-sentence - however powerful the question - violates sub-behavior 6.8. No question is important enough to interrupt the client\'s natural expression.','INCORRECT. Allowing the client to finish and then asking the pre-formed question assumes the question is still the right one. The deeper coaching practice is to reassess after listening - not to queue up the question regardless of what was said.','','INCORRECT. Writing the question down and asking it at a "strategic moment" introduces the coach\'s planned agenda into a conversation that should follow the client\'s lead.']},
+
+// Q46 - Answer: D (originally B - rotated) - C6 energy shift
+{id:46,domain:'Domain 3: Coaching Competencies, Strategies and Techniques',
+text:"A client who has been speaking confidently suddenly becomes very quiet when the topic turns to a relationship with their manager. What does Competency 6 require the coach to do?",
+opts:["Continue with the original line of questioning to avoid making the client uncomfortable.","Ask a direct question about the manager relationship to surface the issue efficiently.","Move to a different topic to give the client space to return to the manager issue in their own time.","Notice the energy shift and gently acknowledge it, inviting the client to share what is present for them."],
+answer:3,
+sq:'"Notices, acknowledges and explores the client\'s emotions, energy shifts, non-verbal cues and other behaviors."',
+sref:'ICF Core Competencies (2019), Competency 6.4',
+cr:'Sub-behavior 6.4 requires the coach to notice and acknowledge energy shifts. A sudden drop in energy when a specific topic is raised is a significant signal. Gently acknowledging it and creating space is the active listening response.',
+wr:['INCORRECT. Continuing with the original line of questioning ignores the energy shift - precisely what sub-behavior 6.4 requires the coach to notice and acknowledge.','INCORRECT. Asking a direct question about the manager relationship may be useful later, but it skips the acknowledgement that sub-behavior 6.4 requires. The coaching response to an energy shift is to acknowledge the shift - not to immediately pursue its content.','INCORRECT. Moving to a different topic to "give the client space" avoids the signal rather than honouring it. The coaching response is to gently acknowledge the shift and create space for the client to engage with it if they choose.','']},
+
+// Q47 - Answer: B (originally B) - C6 patterns across sessions
+{id:47,domain:'Domain 3: Coaching Competencies, Strategies and Techniques',
+text:"A coach notices that across six sessions a client consistently minimises their own achievements while amplifying others'. The coach has not yet mentioned this. What is the most appropriate next step?",
+opts:["Continue observing for several more sessions to build a stronger evidence base before sharing the observation.","Find a natural moment to share the pattern the coach has noticed, without attachment, and invite the client to explore whether it resonates.","Design a session specifically to address the pattern by asking questions intended to surface the behaviour directly.","Include the observation in a written session summary and share it with the client between sessions."],
+answer:1,
+sq:'"Notices trends in the client\'s behaviors and emotions across sessions to discern themes and patterns" and "Shares observations, insights and feelings, without attachment, that have the potential to create new learning for the client."',
+sref:'ICF Core Competencies (2019), Competency 6.6 and 7.11',
+cr:'Competency 6.6 requires the coach to notice trends and patterns across sessions. Competency 7.11 requires sharing them without attachment and inviting the client\'s exploration. Six sessions of the same pattern is a sufficient evidence base.',
+wr:['INCORRECT. Continuing to observe without sharing a pattern that has appeared consistently across six sessions delays potentially valuable insight. Six sessions is a clear pattern.','','INCORRECT. Designing a session to surface and confront the pattern substitutes the coach\'s agenda for the client\'s. The session agreement must emerge from the client.','INCORRECT. Sharing the observation in writing between sessions removes the human connection and coaching presence that makes such observations most useful.']},
+
+// Q48 - Answer: C (originally C) - C7 reframing
+{id:48,domain:'Domain 3: Coaching Competencies, Strategies and Techniques',
+text:"A client says: 'I keep failing at this. I just can't do it.' Which response best demonstrates Competency 7 - Evokes Awareness?",
+opts:["'That sounds really frustrating - it takes time to develop new skills.'","'What would it mean about you if you never got this right?'","'You\'ve described three attempts - what did you learn from each one?'","'Let\'s look at what specific skills you need to develop to close this gap.'"],
+answer:2,
+sq:'ICF Core Competencies (2019), Competency 7.10 - Supports the client in reframing perspectives; Competency 7.8 - Helps client identify factors influencing current patterns.',
+sref:'ICF Core Competencies (2019), Competency 7.10 and 7.8',
+cr:'This response reframes "failing" as "learning from attempts" - a perspective shift that invites the client to identify what they have discovered rather than confirming the failure narrative. It evokes awareness by exploring what each attempt revealed.',
+wr:['INCORRECT. Empathising and normalising is a Competency 4 response - supportive but not insight-generating. It does not challenge the client\'s framing or evoke new awareness.','INCORRECT. This question explores the client\'s identity beliefs which could have value but risks deepening the negative narrative rather than reframing it.','','INCORRECT. Identifying skills to develop is a Competency 8 action-planning response - it skips the awareness phase.']},
+
+// Q49 - Answer: A (originally B - rotated) - C7 one question
+{id:49,domain:'Domain 3: Coaching Competencies, Strategies and Techniques',
+text:"Which of the following coach responses is most aligned with ICF guidelines for asking questions?",
+opts:["'What matters most to you about this decision?'","'What\'s driving this decision - is it fear, excitement, or something else entirely, and how does that connect to what you said last week?'","'Have you considered the financial implications, the impact on your family, and whether this aligns with your long-term goals?'","'What do you think will happen, and what do you want to happen, and are those the same thing?'"],
+answer:0,
+sq:'"Asks clear, direct, primarily open-ended questions, one at a time, at a pace that allows for thinking, feeling or reflection by the client."',
+sref:'ICF Core Competencies (2019), Competency 7.12',
+cr:'This is a single, clear, open-ended question that allows the client space to think and reflect. It directly embodies sub-behavior 7.12 - one question, simply framed, at a reflective pace.',
+wr:['','INCORRECT. This response contains three embedded questions - a direct violation of sub-behavior 7.12\'s one-at-a-time requirement.','INCORRECT. This response contains three distinct questions about financial implications, family impact, and long-term alignment - another multi-part question that forces the client to choose which to answer.','INCORRECT. This response contains three questions asked in rapid sequence - violating sub-behavior 7.12 regardless of the insight they might generate individually.']},
+
+// Q50 - Answer: B (originally B) - C7 challenging
+{id:50,domain:'Domain 3: Coaching Competencies, Strategies and Techniques',
+text:"A client has been describing their situation as entirely outside their control for several sessions. The coach senses this framing is limiting the client's options. Which response most effectively challenges the client's current thinking in this situation?",
+opts:["'It sounds like you\'ve been dealing with a lot of external pressure - that must be exhausting.'","'I notice we keep returning to what others are doing. I\'m curious - what part of this, if any, do you feel you could influence?'","'Have you considered that your own choices may have contributed to the situation you\'re describing?'","'Let\'s focus on what actions you can take rather than on what others are doing.'"],
+answer:1,
+sq:'"Challenges the client as a way to evoke awareness or insight."',
+sref:'ICF Core Competencies (2019), Competency 7.2',
+cr:'This response gently challenges the client\'s framing by naming the pattern and opening a space for the client to consider their own influence. It is a challenge offered with curiosity - not judgment - which is exactly what sub-behavior 7.2 requires.',
+wr:['INCORRECT. Empathising with the external pressure validates the client\'s narrative rather than challenging it. Sub-behavior 7.2 requires a gentle challenge to evoke new awareness - not confirmation of the current framing.','','INCORRECT. Suggesting the client\'s choices may have "contributed" risks sounding accusatory. Sub-behavior 7.2 calls for challenge that evokes awareness - not challenge that assigns blame.','INCORRECT. Redirecting to action planning skips the awareness phase. Before focusing on what the client can do, the coach needs to help the client see that they have influence.']},
+
+// Q51 - Answer: D (originally B - rotated) - C7 client talks most
+{id:51,domain:'Domain 3: Coaching Competencies, Strategies and Techniques',
+text:"After a coaching session a coach reviews a recording and notices they spoke for approximately 45% of the session. According to ICF Competency 7, what does this indicate?",
+opts:["The coach demonstrated strong active listening by summarising and reflecting frequently throughout the session.","Speaking for 45% of the session is appropriate when the coaching involves significant psychoeducation or competency building.","The speaking balance is only relevant if the client expressed discomfort with the amount the coach spoke.","The balance of speaking time suggests the coach may not be allowing the client to do most of the talking, as ICF guidelines require."],
+answer:3,
+sq:'"Allows the client to do most of the talking."',
+sref:'ICF Core Competencies (2019), Competency 7.14',
+cr:'Sub-behavior 7.14 is explicit - the client should do most of the talking. A coach speaking for 45% of the session means the client is speaking for only 55% - which does not constitute "most" of the talking.',
+wr:['INCORRECT. Frequent summarising and reflecting can be valuable but does not justify the coach speaking for nearly half the session. Sub-behavior 7.14 is about the overall balance of voice.','INCORRECT. Psychoeducation and competency building are consulting or training approaches - not coaching. If the coach is delivering significant content, the nature of the interaction has shifted.','INCORRECT. Sub-behavior 7.14 is an objective coaching standard - not a client satisfaction measure. The client\'s comfort with the balance does not determine whether the standard has been met.','']},
+
+// Q52 - Answer: C (originally B - rotated) - C8 integrating learning
+{id:52,domain:'Domain 3: Coaching Competencies, Strategies and Techniques',
+text:"Near the end of a session a client has a significant realisation. There are five minutes left. What is the most appropriate use of the remaining time?",
+opts:["Immediately identify three actions the client will take based on the insight.","Summarise the insight for the client to ensure it is clearly captured before the session ends.","Allow the insight to settle, acknowledge its significance, and invite the client to reflect on what it means for them.","Schedule a follow-up conversation for next week to explore the insight more deeply."],
+answer:2,
+sq:'"Works with the client to integrate new awareness, insight or learning into their worldview and behaviors" and "Partners with the client to close the session."',
+sref:'ICF Core Competencies (2019), Competency 8.1 and 8.8',
+cr:'Sub-behavior 8.1 requires integration of new awareness - not immediate action planning. When a breakthrough occurs, the first coaching response is to allow it to land, acknowledge its significance, and invite the client to sit with it.',
+wr:['INCORRECT. Moving immediately to action planning treats the insight as a task to be operationalised rather than an awareness to be integrated. Five minutes of rushed action planning does not serve the depth of a significant realisation.','INCORRECT. Summarising the insight in the coach\'s own words replaces the client\'s articulation with the coach\'s version. Sub-behavior 8.1 requires the coach to work with the client - the client\'s language should lead.','','INCORRECT. Scheduling a future conversation implies the insight cannot be worked with now. Even five minutes of presence with a significant insight is valuable.']},
+
+// Q53 - Answer: A (originally B - rotated) - C8 autonomy accountability
+{id:53,domain:'Domain 3: Coaching Competencies, Strategies and Techniques',
+text:"A client commits to an action but then asks the coach to check in with them by text message each day to help them stay on track. What is the most coaching-aligned response?",
+opts:["Acknowledge the client's request, explore what would genuinely support their autonomy, and partner with them to design accountability that builds self-reliance.","Agree to send daily texts since client wellbeing and progress is the coach's primary responsibility.","Decline since between-session contact is outside the scope of a standard coaching engagement.","Suggest the client ask a trusted colleague or friend to provide the daily check-in instead."],
+answer:0,
+sq:'"Acknowledges and supports client autonomy in the design of goals, actions and methods of accountability."',
+sref:'ICF Core Competencies (2019), Competency 8.3',
+cr:'Sub-behavior 8.3 requires the coach to support client autonomy in designing accountability. When a client requests dependency-fostering accountability, the coaching response is to acknowledge the request, explore what would genuinely serve their growth, and partner on designing accountability that builds the client\'s self-reliance.',
+wr:['','INCORRECT. Agreeing to daily texts creates dependency on the coach rather than building the client\'s own capacity for self-accountability. Sub-behavior 8.3 requires supporting client autonomy.','INCORRECT. Whether between-session contact is within scope is a contractual question - not the primary coaching concern here. The issue is the dependency dynamic the request would create.','INCORRECT. Redirecting to a colleague or friend removes the coaching opportunity entirely. The coaching response is to explore and partner with the client.']},
+
+// Q54 - Answer: D (originally B - rotated) - C8 celebrating progress
+{id:54,domain:'Domain 3: Coaching Competencies, Strategies and Techniques',
+text:"At the end of a long engagement a client reflects: 'I can't believe how much I've changed. I actually handled that situation completely differently last week.' What is the most coaching-aligned response?",
+opts:["'That is wonderful - your hard work in our sessions has really paid off.'","'That\'s a great result - let\'s talk about what goals you want to set for the next phase.'","'I had a feeling you would get there - you had everything you needed from the start.'","'Tell me more about how you handled it differently - what do you notice about yourself now?'"],
+answer:3,
+sq:'"Celebrates the client\'s progress, learning, and successes" and "Partners with the client to summarize or explore learning within or between sessions."',
+sref:'ICF Core Competencies (2019), Competency 8.7 and 8.6',
+cr:'This response celebrates the client\'s progress by inviting them to articulate and own their own growth - exactly what sub-behaviors 8.6 and 8.7 require. The celebration belongs to the client and the learning is explored through their own voice.',
+wr:['INCORRECT. Attributing the client\'s growth to "hard work in our sessions" centres the coaching relationship in the client\'s achievement. Sub-behavior 8.7 requires celebrating the client\'s progress - not the coaching work done together.','INCORRECT. Immediately pivoting to next phase goals bypasses the celebration and integration that the moment calls for.','INCORRECT. Saying "I had a feeling you would get there" subtly centres the coach\'s prior belief and assessment. The client\'s growth belongs to them.','']},
+
+// Q55 - Answer: C (originally C) - C2 reflective practice
+{id:55,domain:'Domain 3: Coaching Competencies, Strategies and Techniques',
+text:"A coach regularly journals after each session, reviewing what worked, what they would do differently, and how their own reactions showed up. Which Competency 2 sub-behavior does this most demonstrate?",
+opts:["2.7 - Mentally and emotionally prepares for sessions.","2.2 - Engages in ongoing learning and development as a coach.","2.3 - Develops an ongoing reflective practice to enhance one's coaching.","2.6 - Develops and maintains the ability to regulate one's emotions."],
+answer:2,
+sq:'ICF Core Competencies (2019), Competency 2.3 - Develops an ongoing reflective practice to enhance one\'s coaching.',
+sref:'ICF Core Competencies (2019), Competency 2.3',
+cr:'Post-session journaling that reviews coaching effectiveness, areas for growth, and the coach\'s own reactions is a textbook example of reflective practice - exactly what sub-behavior 2.3 describes.',
+wr:['INCORRECT. Sub-behavior 2.7 addresses pre-session mental and emotional preparation - not post-session reflection.','INCORRECT. Sub-behavior 2.2 addresses engagement in ongoing learning and development. Post-session journaling is reflective practice (2.3) rather than a formal learning activity (2.2).','','INCORRECT. Sub-behavior 2.6 addresses the ability to regulate emotions during coaching. Post-session journaling is a reflective practice to enhance coaching over time.']},
+
+// Q56 - Answer: D (originally B - rotated) - C3 ending relationship
+{id:56,domain:'Domain 3: Coaching Competencies, Strategies and Techniques',
+text:"A coach and client have completed their agreed number of sessions. The client says they would like to continue indefinitely. What should the coach do?",
+opts:["Agree to continue since the client's desire to persist indicates the coaching is delivering value.","Decline to continue since all coaching engagements should have a defined end point.","Offer a reduced frequency of sessions as a compromise between ending and continuing indefinitely.","Partner with the client to review what has been achieved, explore whether continued coaching serves their genuine needs, and reach a considered decision together."],
+answer:3,
+sq:'"Partners with the client to end the coaching relationship in a way that honors the experience."',
+sref:'ICF Core Competencies (2019), Competency 3.11; ICF Code of Ethics (2020), Standard 1.8',
+cr:'Competency 3.11 requires the coach to partner with the client to end the relationship in a way that honours the experience. Standard 1.8 requires monitoring whether the coaching continues to deliver value. The appropriate response is a collaborative, honest review.',
+wr:['INCORRECT. Automatically agreeing to continue because the client wants to avoids the honest assessment Standard 1.8 requires. The client\'s desire to continue is not itself evidence that continued coaching serves their genuine development needs.','INCORRECT. The ICF does not require coaching engagements to have a fixed end point. The issue is not the duration - it is whether continued coaching is genuinely serving the client.','INCORRECT. Offering reduced frequency as a compromise addresses logistics without addressing the substantive question of whether continued coaching at any frequency serves the client\'s genuine needs.','']},
+
+// Q57 - Answer: A (originally B - rotated) - C4 showing empathy
+{id:57,domain:'Domain 3: Coaching Competencies, Strategies and Techniques',
+text:"A client says: 'I feel like I'm failing at everything right now.' What is the most appropriate first response from the coach?",
+opts:["'That sounds really hard. What\'s going on for you right now?'","'What specifically are you failing at - let\'s break this down.'","'Failure is often how we learn the most - what\'s this experience teaching you?'","'On a scale of 1 to 10, how overwhelmed are you feeling?'"],
+answer:0,
+sq:'"Shows support, empathy and concern for the client" and "Acknowledges and supports the client\'s expression of feelings."',
+sref:'ICF Core Competencies (2019), Competency 4.4 and 4.5',
+cr:'Sub-behavior 4.4 requires the coach to show empathy and concern. Sub-behavior 4.5 requires acknowledging the client\'s emotional expression. When a client shares a feeling of failure, the first response is to acknowledge the emotional experience and create space.',
+wr:['','INCORRECT. Immediately asking what specifically the client is failing at moves to analytical information-gathering before the emotional experience has been acknowledged.','INCORRECT. Reframing failure as a learning opportunity may be useful later but skips the acknowledgement and empathy the moment requires. Jumping to the silver lining can feel dismissive.','INCORRECT. A scaling question is not an empathic response to a client sharing emotional pain. Sub-behavior 4.4 calls for warmth and concern - not immediate quantification of the client\'s feeling.']},
+
+// Q58 - Answer: C (originally C) - C6 client self-perception
+{id:58,domain:'Domain 3: Coaching Competencies, Strategies and Techniques',
+text:"A client describes themselves as 'not a leader - I\'m just someone who gets things done.' The coach notices this self-description contradicts how the client has described their actual behaviour throughout the engagement. What is the most coaching-aligned response?",
+opts:["Correct the client's self-perception by pointing out the evidence of their leadership behaviour across the engagement.","Accept the client's self-description since the client is the expert on their own identity.","Explore with curiosity how the client defines leadership and what the distinction means to them.","Introduce a leadership model to help the client see how their behaviour maps to recognised leadership competencies."],
+answer:2,
+sq:'"Inquires about or explores how the client currently perceives themselves and their world."',
+sref:'ICF Core Competencies (2019), Competency 6.7',
+cr:'Sub-behavior 6.7 requires the coach to inquire about and explore the client\'s self-perception. The most coaching-aligned response is to explore with curiosity - what does leadership mean to the client? What is the distinction they are drawing?',
+wr:['INCORRECT. Correcting the client\'s self-perception with evidence imposes the coach\'s interpretation of the client\'s behaviour. Sub-behavior 6.7 calls for exploration - not correction.','INCORRECT. Accepting the self-description without exploration misses the coaching opportunity. Sub-behavior 6.7 specifically requires the coach to inquire and explore how the client perceives themselves.','','INCORRECT. Introducing a leadership model is a consulting or teaching approach. It substitutes the coach\'s framework for the client\'s own exploration.']},
+
+// Q59 - Answer: B (index 1) - C7 language observation
+{id:59,domain:'Domain 3: Coaching Competencies, Strategies and Techniques',
+text:"A client repeatedly uses the phrase 'I have to' when describing their work commitments. Which coaching response is most effective?",
+opts:["It sounds like you have a lot of obligations - how are you managing the pressure?","I notice you keep saying I have to. What would it feel like to say I choose to instead?","What would happen if you said no to some of these commitments?","Which of these commitments are truly mandatory and which might be optional?"],
+answer:1,
+sq:'"Shares observations without attachment" and "Supports the client in reframing perspectives."',
+sref:'ICF Core Competencies (2019), Competency 7.11 and 7.10',
+cr:'This response notices the specific language pattern and offers a gentle reframe - inviting the client to explore their relationship with agency and choice. It is a clean demonstration of Competency 7 - observation, reframing, and evoking awareness through language.',
+wr:['INCORRECT. Acknowledging pressure and asking about management is a Competency 4 response - empathic but not insight-generating. It does not challenge the "I have to" framing.','','INCORRECT. Asking what would happen if the client said no is a useful question but skips the observation about language that makes option B more direct and insightful.','INCORRECT. Asking the client to categorise commitments as mandatory or optional is analytical and problem-solving oriented. It does not invite the awareness shift that the language pattern signals.']},
+
+{id:60,domain:'Domain 3: Coaching Competencies, Strategies and Techniques',
+text:"With three minutes remaining in a session a client says: 'I\'m not sure what I\'m going to do next.' The coach's most appropriate response is to:",
+opts:["Suggest two or three possible actions based on what was discussed and ask the client to choose one.","Ask the client to commit to at least one action before the session ends to maintain momentum.","Reassure the client that clarity will come and schedule extra time at the start of the next session to identify next steps.","Invite the client to reflect on what feels most alive from today's conversation and what, if anything, they want to carry forward."],
+answer:3,
+sq:'"Partners with the client to close the session" and "Partners with the client in identifying potential results or learning from identified action steps."',
+sref:'ICF Core Competencies (2019), Competency 8.8 and 8.4',
+cr:'Sub-behavior 8.8 requires closing the session in partnership with the client. Sub-behavior 8.4 invites the client to identify their own potential learning and next steps. Asking what feels most alive honours the client\'s own sense of what matters.',
+wr:['INCORRECT. Suggesting possible actions and asking the client to choose substitutes the coach\'s options for the client\'s own thinking. Sub-behavior 8.4 requires the client to generate their own sense of learning and action.','INCORRECT. Requiring the client to commit to at least one action prioritises a coaching convention (always end with an action) over the client\'s actual experience. Not all sessions need to end with a concrete action.','INCORRECT. Reassuring the client and deferring to next session avoids the closing obligation of sub-behavior 8.8. Even three minutes of genuine closing is more valuable than deferral.','']},
+];
+// ── STATE ─────────────────────────────────────────────────────────────────────
+var cur = 0;
+var answers = [];
+var flagged  = [];
+var timerSec = 90 * 60;
+var timerID  = null;
+var userJourney = '';
+
+// ── HELPERS ───────────────────────────────────────────────────────────────────
+function el(id) { return document.getElementById(id); }
+function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+function showOnly(id) {
+  ['screen-welcome','screen-quiz','screen-survey','screen-results'].forEach(function(s) {
+    el(s).classList.toggle('hidden', s !== id);
+  });
+}
+
+// ── JOURNEY RADIO ─────────────────────────────────────────────────────────────
+// Plain div-click approach. No hidden inputs, no event bubbling issues.
+document.querySelectorAll('#jgroup .jopt').forEach(function(opt) {
+  opt.addEventListener('click', function() {
+    document.querySelectorAll('#jgroup .jopt').forEach(function(o) { o.classList.remove('sel'); });
+    opt.classList.add('sel');
+    userJourney = opt.getAttribute('data-val');
+  });
+});
+
+// ── START ─────────────────────────────────────────────────────────────────────
+el('btn-start').addEventListener('click', function() {
+  var name  = el('inp-name').value.trim();
+  var email = el('inp-email').value.trim();
+  if (!name || !email || !userJourney) {
+    alert('Please fill in your name, email, and ACC journey stage before starting.');
+    return;
+  }
+  answers = new Array(Q.length).fill(null);
+  flagged  = new Array(Q.length).fill(false);
+  cur = 0;
+  el('prog-wrap').classList.remove('hidden');
+  el('timer-bar').classList.remove('hidden');
+  showOnly('screen-quiz');
+  startTimer();
+  renderQ();
+});
+
+// ── TIMER ─────────────────────────────────────────────────────────────────────
+function startTimer() {
+  clearInterval(timerID);
+  timerID = setInterval(function() {
+    timerSec = Math.max(0, timerSec - 1);
+    var m = Math.floor(timerSec / 60);
+    var s = timerSec % 60;
+    var num = el('timer-num');
+    num.textContent = pad(m) + ':' + pad(s);
+    num.className = 'timer-num' + (timerSec < 300 ? ' danger' : timerSec < 900 ? ' warn' : '');
+    if (timerSec === 0) clearInterval(timerID);
+  }, 1000);
+}
+
+// ── RENDER QUESTION ───────────────────────────────────────────────────────────
+function renderQ() {
+  var q = Q[cur];
+  var L = ['A','B','C','D'];
+
+  el('qnum').textContent = 'QUESTION ' + pad(cur + 1);
+  el('qtext').textContent = q.text;
+  el('dbadge').textContent = '📋 ' + q.domain;
+  el('pbar').style.width = Math.max(1.67, (cur + 1) / Q.length * 100) + '%';
+  el('prog-txt').textContent = 'Question ' + (cur + 1) + ' of ' + Q.length;
+
+  var isFlg = flagged[cur];
+  el('flag-btn').className = 'flag-btn' + (isFlg ? ' flagged' : '');
+  el('flag-btn').innerHTML = (isFlg ? '🏴' : '🏳') + ' <span id="flag-lbl">' + (isFlg ? 'Marked' : 'Mark for Review') + '</span>';
+
+  var wrap = el('opts');
+  wrap.innerHTML = '';
+  q.opts.forEach(function(txt, i) {
+    var btn = document.createElement('button');
+    btn.className = 'opt' + (answers[cur] === i ? ' sel' : '');
+    btn.innerHTML = '<div class="opt-lt">' + L[i] + '</div><div class="opt-txt">' + txt + '</div>';
+    btn.addEventListener('click', function() { answers[cur] = i; renderQ(); });
+    wrap.appendChild(btn);
+  });
+
+  el('btn-prev').disabled = cur === 0;
+  el('btn-next').textContent = cur === Q.length - 1 ? 'Finish Exam →' : 'Next →';
+
+  el('hp-ans').textContent = answers.filter(function(a) { return a !== null; }).length;
+  el('hp-flg').textContent = flagged.filter(Boolean).length;
+
+  renderNav();
+  renderReview();
+}
+
+function renderNav() {
+  var grid = el('nav-grid');
+  grid.innerHTML = '';
+  Q.forEach(function(_, i) {
+    var d = document.createElement('div');
+    d.className = 'ndot' + (i === cur ? ' cur' : flagged[i] ? ' flg' : answers[i] !== null ? ' ans' : '');
+    d.textContent = i + 1;
+    d.addEventListener('click', function() { cur = i; renderQ(); });
+    grid.appendChild(d);
+  });
+}
+
+function renderReview() {
+  var panel = el('rev-panel');
+  var pills = el('rev-pills');
+  var fi = [];
+  flagged.forEach(function(f, i) { if (f) fi.push(i); });
+  pills.innerHTML = '';
+  if (!fi.length) { panel.classList.remove('on'); return; }
+  panel.classList.add('on');
+  fi.forEach(function(i) {
+    var p = document.createElement('div');
+    p.className = 'rev-pill';
+    p.textContent = 'Q' + (i + 1);
+    p.addEventListener('click', function() { cur = i; renderQ(); });
+    pills.appendChild(p);
+  });
+}
+
+// ── NAVIGATION ────────────────────────────────────────────────────────────────
+el('btn-prev').addEventListener('click', function() { if (cur > 0) { cur--; renderQ(); } });
+el('btn-next').addEventListener('click', function() {
+  if (cur < Q.length - 1) { cur++; renderQ(); }
+  else { openModal(); }
+});
+el('flag-btn').addEventListener('click', function() { flagged[cur] = !flagged[cur]; renderQ(); });
+
+// ── MODAL ─────────────────────────────────────────────────────────────────────
+function openModal() {
+  el('modal-ans').textContent = answers.filter(function(a) { return a !== null; }).length;
+  el('modal').classList.add('on');
+}
+el('btn-end').addEventListener('click', openModal);
+el('btn-modal-cancel').addEventListener('click', function() { el('modal').classList.remove('on'); });
+el('btn-modal-end').addEventListener('click', function() {
+  el('modal').classList.remove('on');
+  clearInterval(timerID);
+  el('prog-wrap').classList.add('hidden');
+  el('timer-bar').classList.add('hidden');
+  showOnly('screen-survey');
+});
+
+// ── RESULTS ───────────────────────────────────────────────────────────────────
+el('btn-show-results').addEventListener('click', function() {
+  showOnly('screen-results');
+  buildResults();
+});
+
+function buildResults() {
+  var cor=0, wrg=0, skp=0, d1c=0, d2c=0, d3c=0;
+  Q.forEach(function(q, i) {
+    if (answers[i] === null) { skp++; return; }
+    if (answers[i] === q.answer) {
+      cor++;
+      if      (q.domain.indexOf('Domain 1') >= 0) d1c++;
+      else if (q.domain.indexOf('Domain 2') >= 0) d2c++;
+      else d3c++;
+    } else { wrg++; }
+  });
+
+  var pct  = Math.round(cor / 60 * 100);
+  var pass = cor >= 46;
+  el('res-score').innerHTML = cor + '<span>/60</span>';
+  el('r-cor').textContent = cor;
+  el('r-wrg').textContent = wrg;
+  el('r-skp').textContent = skp;
+  el('res-sub').textContent = pct + '% correct - ' + (pass ? 'Passed (46+ required)' : 'Keep studying - aim for 46+');
+
+  setTimeout(function() {
+    el('db1').style.width = Math.round(d1c/18*100) + '%';
+    el('db2').style.width = Math.round(d2c/18*100) + '%';
+    el('db3').style.width = Math.round(d3c/24*100) + '%';
+  }, 300);
+  el('dv1').textContent = d1c + '/18';
+  el('dv2').textContent = d2c + '/18';
+  el('dv3').textContent = d3c + '/24';
+
+  var doms = [
+    {name:'Coaching Ethics', pct:d1c/18},
+    {name:'Definition and Boundaries', pct:d2c/18},
+    {name:'Coaching Competencies', pct:d3c/24}
+  ].sort(function(a,b){return a.pct-b.pct;});
+  el('study-rec').innerHTML = 'Study recommendation: Your weakest domain is <strong>' + doms[0].name +
+    '</strong>. Review the ICF source materials at coachingfederation.org before your next attempt.';
+
+  buildList('all');
+}
+
+function buildList(filter) {
+  var list = el('res-list');
+  list.innerHTML = '';
+  var L = ['A','B','C','D'];
+  var lastDom = '';
+
+  Q.forEach(function(q, i) {
+    var isC = answers[i] === q.answer;
+    var isS = answers[i] === null;
+    var isW = !isC && !isS;
+    if (filter === 'cor' && !isC) return;
+    if (filter === 'wrg' && !isW) return;
+    if (filter === 'skp' && !isS) return;
+
+    if (q.domain !== lastDom) {
+      lastDom = q.domain;
+      var dd = document.createElement('div');
+      dd.className = 'dom-div';
+      dd.textContent = q.domain.toUpperCase();
+      list.appendChild(dd);
+    }
+
+    var item = document.createElement('div');
+    item.className = 'ri';
+
+    var selChip = '';
+    if (!isS) {
+      var si = answers[i];
+      selChip = '<div class="chip ' + (isC ? 'chip-c' : 'chip-w') + '">' +
+        '<div class="chip-lbl">' + (isC ? 'Your Answer (Correct)' : 'Your Answer (Incorrect)') + '</div>' +
+        '<strong>' + L[si] + '.</strong> ' + q.opts[si] + '</div>';
+    }
+    var corrChip = !isC ?
+      '<div class="chip chip-c"><div class="chip-lbl">Correct Answer</div><strong>' + L[q.answer] + '.</strong> ' + q.opts[q.answer] + '</div>'
+      : '';
+
+    var wrongRows = '';
+    if (!isS) {
+      q.wr.forEach(function(w, wi) {
+        if (wi !== q.answer && w) {
+          wrongRows += '<div class="we"><strong>' + L[wi] + '.</strong> ' + w + '</div>';
+        }
+      });
+      if (wrongRows) wrongRows = '<div class="wrong-exps"><div class="we-ttl">Why the other options are incorrect</div>' + wrongRows + '</div>';
+    }
+
+    var bc = isC ? 'bc' : isS ? 'bs' : 'bw';
+    var mc = isC ? 'mc' : isS ? 'ms' : 'mw';
+    var ml = isC ? 'CORRECT' : isS ? 'SKIPPED' : 'INCORRECT';
+
+    item.innerHTML =
+      '<div class="ri-hdr"><div class="ri-badge ' + bc + '">' + (isC?'✓':isS?'-':'✗') + '</div>' +
+      '<div class="ri-info"><div class="ri-meta ' + mc + '">Q' + (i+1) + ' - ' + ml + '</div>' +
+      '<div class="ri-q">' + q.text + '</div></div><div class="ri-tog">▼</div></div>' +
+      '<div class="ri-body"><div class="chips">' + selChip + corrChip + '</div>' +
+      '<div class="rat"><div class="rat-lbl">Why this answer is correct</div>' + q.cr +
+      '<div class="src-q">' + q.sq + '</div><div class="src-ref">Source: ' + q.sref + '</div></div>' +
+      wrongRows + '</div>';
+
+    item.querySelector('.ri-hdr').addEventListener('click', function() {
+      item.classList.toggle('open');
+      item.querySelector('.ri-tog').style.transform = item.classList.contains('open') ? 'rotate(180deg)' : '';
+    });
+    list.appendChild(item);
+  });
+
+  if (!list.innerHTML.trim()) {
+    list.innerHTML = '<div style="text-align:center;color:var(--g400);padding:32px;font-size:14px">No questions match this filter.</div>';
+  }
+}
+
+function filterRes(type, btn) {
+  document.querySelectorAll('.fbtn').forEach(function(b) { b.className = 'fbtn'; });
+  btn.classList.add(type==='all'?'fa':type==='cor'?'fc':type==='wrg'?'fw':'');
+  buildList(type);
+}
+
+// ── RETAKE ────────────────────────────────────────────────────────────────────
+el('btn-retake').addEventListener('click', function() {
+  clearInterval(timerID);
+  answers = []; flagged = []; cur = 0; timerSec = 90*60; userJourney = '';
+  el('inp-name').value = ''; el('inp-email').value = '';
+  document.querySelectorAll('#jgroup .jopt').forEach(function(o) { o.classList.remove('sel'); });
+  el('prog-wrap').classList.add('hidden');
+  el('timer-bar').classList.add('hidden');
+  el('timer-num').textContent = '90:00';
+  el('timer-num').className = 'timer-num';
+  showOnly('screen-welcome');
+});
+</script>
+</body>
+</html>
